@@ -178,6 +178,11 @@ kbd {
   color: var(--text-primary);
   text-underline-offset: 4px;
 }
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 .menu-toggle {
   display: none;
 }

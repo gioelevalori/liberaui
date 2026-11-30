@@ -157,6 +157,11 @@ export const routes: Routes = [
       import('./site/installation/installation.component').then((m) => m.InstallationComponent),
   },
   {
+    path: 'privacy',
+    loadComponent: () => import('./site/privacy/privacy.component').then((m) => m.PrivacyComponent),
+    title: 'Privacy | LiberaUI',
+  },
+  {
     path: 'card',
     loadComponent: () =>
       import('./site/card-site/card-site.component').then((m) => m.CardSiteComponent),
