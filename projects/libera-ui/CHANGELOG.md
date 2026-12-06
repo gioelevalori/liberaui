@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 - 2026-12-06
 
 - Support Angular 22: the peer dependency range now covers Angular 17-22.
 - Compile the library with Angular 22. The published output stays compatible with Angular 17-21, verified in new applications on Angular 17.3, 18.2, 19.2, 20.3, 21.2 and 22.3.
 - Templates use the built-in control flow (`@if`, `@for`), available since Angular 17.
 - Development dependencies no longer carry known vulnerabilities; tests run with Vitest instead of Karma.
+- Type declarations ship as a single file, `types/libera-ui.d.ts`. Imports from `libera-ui` are unchanged.
 
 ## 0.7.1 - 2026-11-03
 

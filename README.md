@@ -21,7 +21,7 @@ Thoughtful Angular components. A shared visual language. A playground to make th
 
 [![LiberaUI demo: changing the accent color, switching to the dark theme, sorting and expanding the data table, and selecting options in the multi-select](docs/assets/demo.gif)](https://liberaui.js.org/)
 
-> **LiberaUI 0.7.1:** data table with keyboard multi-column sorting, dialogs, menus, comboboxes, multi-select and more, all working without zone.js. [Try it in StackBlitz](https://stackblitz.com/github/gioelevalori/liberaui/tree/master/examples/stackblitz) without installing anything.
+> **LiberaUI 0.8.0:** now supports Angular 17-22. It brings a data table with keyboard multi-column sorting, dialogs, menus, comboboxes, multi-select and more, all working without zone.js. [Try it in StackBlitz](https://stackblitz.com/github/gioelevalori/liberaui/tree/master/examples/stackblitz) without installing anything.
 
 ## Your interface, your details
 
@@ -46,7 +46,7 @@ The visual direction takes inspiration from the clarity of shadcn/ui and Radix. 
 
 ## Try the latest source
 
-> **Latest release: 0.7.1.** Documentation now lives at [liberaui.js.org](https://liberaui.js.org/). 0.7.0 added Multi-select, Slider, Drawer, Popover, Breadcrumb, Badge, Tag, Avatar, Skeleton and Progress, translatable built-in text, and data table search, row details and server-side loading.
+> **Latest release: 0.8.0.** Adds support for Angular 22, verified in applications on Angular 17 to 22. Documentation lives at [liberaui.js.org](https://liberaui.js.org/). 0.7.0 added Multi-select, Slider, Drawer, Popover, Breadcrumb, Badge, Tag, Avatar, Skeleton and Progress, translatable built-in text, and data table search, row details and server-side loading.
 
 Use Node.js 22 and npm:
 
@@ -64,7 +64,7 @@ Open [localhost:4200](http://127.0.0.1:4200). The workspace and CI use Angular 2
 The published package is available with:
 
 ```sh
-npm install libera-ui@^0.7.1
+npm install libera-ui@^0.8.0
 ```
 
 Add `ButtonComponent` to your standalone component's imports:

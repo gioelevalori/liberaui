@@ -15,10 +15,12 @@ Thoughtful Angular components. A shared visual language. A playground to make th
 ## Install
 
 ```sh
-npm install libera-ui@^0.7.1
+npm install libera-ui@^0.8.0
 ```
 
 The library includes accessible Tabs, Accordion and Alert, a themed date picker, coordinated select menus, SVG icons and Angular forms support across the input components.
+
+Version 0.8.0 adds support for Angular 22. The package declares support for Angular 17-22, and templates use the built-in control flow available since Angular 17.
 
 Version 0.7.0 adds Multi-select, Slider, Drawer, Popover, Breadcrumb, Badge, Tag, Avatar, Skeleton, Progress bar and Spinner. The data table gains a cross-column filter, expandable row details and a lazy mode for server-side data. Use `provideLiberaUiText` to translate the text components render or announce on their own.
 
