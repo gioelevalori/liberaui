@@ -57,7 +57,7 @@ npm ci
 npm start
 ```
 
-Open [localhost:4200](http://127.0.0.1:4200). The workspace uses Angular 19. The library declares peer support for Angular 17-21. The current CI uses Angular 19; a separate release consumer compiles with Angular 21.2.25. Angular 17, 18 and 20 are not independently tested.
+Open [localhost:4200](http://127.0.0.1:4200). The workspace and CI use Angular 22. The library is compiled with Angular 22 and declares peer support for Angular 17-22; after the build, `scripts/compat-partial.mjs` keeps the output linkable by older Angular versions. A build of the current library has been verified in new applications on Angular 17.3, 18.2, 19.2, 20.3, 21.2 and 22.3.
 
 ### Use the library
 
@@ -175,7 +175,7 @@ npm run build:lib
 npm test
 ```
 
-Tests use ChromeHeadless. Set `CHROME_BIN` if Chrome is installed outside the standard path.
+Tests run with Vitest in headless Chromium through Playwright. Install the browser once with `npx playwright install chromium`.
 
 ### GitHub Pages
 

@@ -26,7 +26,7 @@ Version 0.6.0 adds a data table with keyboard multi-column sorting, pagination a
 
 Version 0.5.1 extends the Angular peer range to 17-21, replaces legacy animation triggers with CSS transitions, and isolates shared field styles from the consuming application. No Angular animation provider is required.
 
-The repository workspace and CI use Angular 19. A separate release consumer compiles with Angular 21.2.25. Angular 17, 18 and 20 have not been independently tested.
+The library is compiled with Angular 22 and declares support for Angular 17-22. Builds are verified in new applications on Angular 17.3, 18.2, 19.2, 20.3, 21.2 and 22.3.
 
 ## Shared theme
 
