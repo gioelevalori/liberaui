@@ -140,15 +140,18 @@
       ><lib-icon name="check" [size]="16" />Angular forms</a
     >
     <h2>Components</h2>
-    <a
-      *ngFor="let item of navigation"
-      [routerLink]="item.path"
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
-      (click)="menuOpen = false"
-      ><lib-icon [name]="item.icon" [size]="16" />{{ item.label
-      }}<span *ngIf="newPages.includes(item.path)" class="nav-new">New</span></a
-    >
+    @for (item of navigation; track item) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="menuOpen = false"
+        ><lib-icon [name]="item.icon" [size]="16" />{{ item.label }}
+        @if (newPages.includes(item.path)) {
+          <span class="nav-new">New</span>
+        }
+      </a>
+    }
   </nav>
   <main id="main-content" tabindex="-1">
     <router-outlet />

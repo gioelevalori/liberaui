@@ -10,6 +10,7 @@ import {
   Input,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import Prism from 'prismjs';
 import { LIBERA_UI_TEXT } from '../../text';
@@ -20,6 +21,7 @@ import { LIBERA_UI_TEXT } from '../../text';
   imports: [IconComponent],
   templateUrl: './code.component.html',
   styleUrl: './code.component.css',
+  changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
 })
 export class CodeComponent implements AfterViewInit, OnDestroy, OnChanges {

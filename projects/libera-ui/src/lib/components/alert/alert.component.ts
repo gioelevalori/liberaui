@@ -1,11 +1,19 @@
-import { CommonModule } from '@angular/common';
-import { booleanAttribute, Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 @Component({
   selector: 'lib-alert',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './alert.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './alert.component.css',
 })
 export class AlertComponent {

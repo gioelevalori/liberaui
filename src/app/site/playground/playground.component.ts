@@ -1,7 +1,7 @@
 import { ThemeStudioComponent } from '../theme-studio/theme-studio.component';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
 import {
   ButtonComponent,
@@ -11,8 +11,9 @@ import {
 @Component({
   selector: 'lib-playground',
   standalone: true,
-  imports: [FormsModule, CommonModule, CodeComponent, ButtonComponent, ThemeStudioComponent],
+  imports: [FormsModule, CodeComponent, ButtonComponent, ThemeStudioComponent],
   templateUrl: './playground.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './playground.component.css',
 })
 export class PlaygroundComponent {

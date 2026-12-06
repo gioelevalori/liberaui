@@ -11,6 +11,7 @@ import {
   QueryList,
   TemplateRef,
   ViewChildren,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 export interface TabItem {
@@ -27,6 +28,7 @@ let nextTabsId = 0;
   standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './tab.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './tab.component.css',
 })
 export class TabComponent implements OnChanges {

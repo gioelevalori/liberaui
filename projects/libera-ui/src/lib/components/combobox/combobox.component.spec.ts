@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ComboboxComponent, ComboboxOption } from './combobox.component';
@@ -6,6 +6,7 @@ import { ComboboxComponent, ComboboxOption } from './combobox.component';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, ComboboxComponent],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `<lib-combobox label="Country" [options]="options" [formControl]="country" />`,
 })
 class HostComponent {
@@ -36,7 +37,7 @@ describe('ComboboxComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
@@ -48,7 +49,7 @@ describe('ComboboxComponent', () => {
     expect(input().getAttribute('aria-expanded')).toBe('false');
     expect(input().getAttribute('aria-controls')).toBe(listbox().id);
     expect(input().getAttribute('aria-label')).toBe('Country');
-    expect(listbox().hidden).toBeTrue();
+    expect(listbox().hidden).toBe(true);
   });
 
   it('filters while typing and highlights the first match', async () => {
@@ -71,7 +72,7 @@ describe('ComboboxComponent', () => {
     await key('Enter');
     expect(fixture.componentInstance.country.value).toBe('jp');
     expect(input().value).toBe('Japan');
-    expect(listbox().hidden).toBeTrue();
+    expect(listbox().hidden).toBe(true);
   });
 
   it('selects with a pointer without moving focus away', async () => {
@@ -79,7 +80,7 @@ describe('ComboboxComponent', () => {
     const option = options()[0];
     const down = new MouseEvent('mousedown', { cancelable: true });
     option.dispatchEvent(down);
-    expect(down.defaultPrevented).toBeTrue();
+    expect(down.defaultPrevented).toBe(true);
     option.click();
     await fixture.whenStable();
     expect(fixture.componentInstance.country.value).toBe('jp');
@@ -94,7 +95,7 @@ describe('ComboboxComponent', () => {
       'No results',
     );
     await key('Escape');
-    expect(listbox().hidden).toBeTrue();
+    expect(listbox().hidden).toBe(true);
     input().dispatchEvent(new Event('blur'));
     await fixture.whenStable();
     expect(input().value).toBe('Italy');

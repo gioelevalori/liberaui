@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection, Type } from '@angular/core';
+import { Component, provideZonelessChangeDetection, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CodeComponent } from './components/code/code.component';
@@ -16,8 +16,8 @@ async function renderBound<T>(control: Type<unknown>, selector: string, initial:
   const extra = selector === 'lib-select' ? '[options]="options"' : '';
   @Component({
     standalone: true,
-    imports: [ReactiveFormsModule, control],
-    template: `<${selector} [formControl]="control" ${extra} />`,
+    imports: [ReactiveFormsModule],
+    template: '',
   })
   class HostComponent {
     control = new FormControl<T>(initial);
@@ -28,7 +28,13 @@ async function renderBound<T>(control: Type<unknown>, selector: string, initial:
   }
   TestBed.configureTestingModule({
     imports: [HostComponent],
-    providers: [provideExperimentalZonelessChangeDetection()],
+    providers: [provideZonelessChangeDetection()],
+  });
+  TestBed.overrideComponent(HostComponent, {
+    set: {
+      imports: [ReactiveFormsModule, control],
+      template: `<${selector} [formControl]="control" ${extra} />`,
+    },
   });
   const fixture = TestBed.createComponent(HostComponent);
   await fixture.whenStable();
@@ -54,7 +60,7 @@ describe('Form controls without zone.js', () => {
 
       fixture.componentInstance.control.disable();
       await fixture.whenStable();
-      expect(field.disabled).toBeTrue();
+      expect(field.disabled).toBe(true);
     });
   }
 
@@ -83,10 +89,10 @@ describe('Form controls without zone.js', () => {
     const field: HTMLInputElement = fixture.nativeElement.querySelector('input');
     fixture.componentInstance.control.setValue(true);
     await fixture.whenStable();
-    expect(field.checked).toBeTrue();
+    expect(field.checked).toBe(true);
     fixture.componentInstance.control.disable();
     await fixture.whenStable();
-    expect(field.disabled).toBeTrue();
+    expect(field.disabled).toBe(true);
   });
 
   it('lib-switch renders programmatic values', async () => {
@@ -97,16 +103,16 @@ describe('Form controls without zone.js', () => {
     expect(button.getAttribute('aria-checked')).toBe('true');
     fixture.componentInstance.control.disable();
     await fixture.whenStable();
-    expect(button.disabled).toBeTrue();
+    expect(button.disabled).toBe(true);
   });
 });
 
 describe('CodeComponent without zone.js', () => {
   it('announces the copy result after the clipboard resolves', async () => {
-    spyOn(navigator.clipboard, 'writeText').and.resolveTo();
+    vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     TestBed.configureTestingModule({
       imports: [CodeComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     const fixture = TestBed.createComponent(CodeComponent);
     fixture.componentRef.setInput('code', 'const a = 1;');

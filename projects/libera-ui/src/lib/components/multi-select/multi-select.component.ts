@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   booleanAttribute,
   Component,
@@ -7,6 +6,7 @@ import {
   inject,
   Input,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
@@ -25,9 +25,10 @@ let nextMultiSelectId = 0;
 @Component({
   selector: 'lib-multi-select',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './multi-select.component.html',
   styleUrl: './multi-select.component.css',
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

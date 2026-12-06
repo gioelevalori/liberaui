@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { InputPasswordComponent } from '../../../../projects/libera-ui/src/lib/components/input-password/input-password.component';
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
 import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/components/animations/animations.component';
@@ -8,6 +8,7 @@ import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/comp
   standalone: true,
   imports: [InputPasswordComponent, CodeComponent, AnimationsComponent],
   templateUrl: './input-password-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './input-password-site.component.css',
 })
 export class InputPasswordSiteComponent {

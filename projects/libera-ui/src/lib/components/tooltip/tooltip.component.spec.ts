@@ -1,10 +1,11 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipComponent } from './tooltip.component';
 
 @Component({
   standalone: true,
   imports: [TooltipComponent],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `<lib-tooltip text="Copy link"
     ><button type="button" aria-label="Copy">C</button></lib-tooltip
   >`,
@@ -20,7 +21,7 @@ describe('TooltipComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
@@ -28,7 +29,7 @@ describe('TooltipComponent', () => {
   });
 
   afterEach(() => {
-    jasmine.clock().uninstall();
+    vi.useRealTimers();
     fixture.nativeElement.remove();
   });
 
@@ -39,34 +40,34 @@ describe('TooltipComponent', () => {
 
   it('shows immediately on keyboard focus and hides on blur', () => {
     button().focus();
-    expect(tip().matches(':popover-open')).toBeTrue();
+    expect(tip().matches(':popover-open')).toBe(true);
     button().blur();
-    expect(tip().matches(':popover-open')).toBeFalse();
+    expect(tip().matches(':popover-open')).toBe(false);
   });
 
   it('shows after a short hover delay and stays while the pointer is inside', () => {
-    jasmine.clock().install();
+    vi.useFakeTimers();
     host().dispatchEvent(new MouseEvent('mouseenter'));
-    jasmine.clock().tick(299);
-    expect(tip().matches(':popover-open')).toBeFalse();
-    jasmine.clock().tick(1);
-    expect(tip().matches(':popover-open')).toBeTrue();
+    vi.advanceTimersByTime(299);
+    expect(tip().matches(':popover-open')).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(tip().matches(':popover-open')).toBe(true);
     host().dispatchEvent(new MouseEvent('mouseleave'));
-    expect(tip().matches(':popover-open')).toBeFalse();
+    expect(tip().matches(':popover-open')).toBe(false);
   });
 
   it('can be dismissed with Escape without moving focus', () => {
     button().focus();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    expect(tip().matches(':popover-open')).toBeFalse();
+    expect(tip().matches(':popover-open')).toBe(false);
     expect(document.activeElement).toBe(button());
   });
 
   it('cancels a pending hover when the pointer leaves first', () => {
-    jasmine.clock().install();
+    vi.useFakeTimers();
     host().dispatchEvent(new MouseEvent('mouseenter'));
     host().dispatchEvent(new MouseEvent('mouseleave'));
-    jasmine.clock().tick(500);
-    expect(tip().matches(':popover-open')).toBeFalse();
+    vi.advanceTimersByTime(500);
+    expect(tip().matches(':popover-open')).toBe(false);
   });
 });

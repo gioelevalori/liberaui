@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   SelectComponent,
   SelectOption,
@@ -11,6 +11,7 @@ import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/comp
   standalone: true,
   imports: [SelectComponent, CodeComponent, AnimationsComponent],
   templateUrl: './select-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './select-site.component.css',
 })
 export class SelectSiteComponent {

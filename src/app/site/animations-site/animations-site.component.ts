@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/components/animations/animations.component';
 import { InputTextComponent } from '../../../../projects/libera-ui/src/lib/components/input-text/input-text.component';
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
@@ -8,6 +8,7 @@ import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components
   standalone: true,
   imports: [InputTextComponent, AnimationsComponent, CodeComponent],
   templateUrl: './animations-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './animations-site.component.css',
 })
 export class AnimationsSiteComponent {

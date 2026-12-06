@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ButtonComponent } from '../../../../projects/libera-ui/src/lib/components/button/button.component';
@@ -8,8 +8,9 @@ import { SwitchComponent } from '../../../../projects/libera-ui/src/lib/componen
 @Component({
   selector: 'lib-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ButtonComponent, SwitchComponent],
+  imports: [FormsModule, RouterModule, ButtonComponent, SwitchComponent],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.css',
 })
 export class HomeComponent {

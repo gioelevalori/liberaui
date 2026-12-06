@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TableComponent } from '../../../../projects/libera-ui/src/lib/components/table/table.component';
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
 import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/components/animations/animations.component';
@@ -8,6 +8,7 @@ import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/comp
   standalone: true,
   imports: [TableComponent, CodeComponent, AnimationsComponent],
   templateUrl: './table-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './table-site.component.css',
 })
 export class TableSiteComponent {

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SwitchThemeComponent } from '../projects/libera-ui/src/lib/components/switch-theme/switch-theme.component';
 
 @Component({
   standalone: true,
   imports: [SwitchThemeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<lib-switch-theme/><lib-switch-theme/>',
 })
 class ThemeHost {}

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   booleanAttribute,
   Component,
@@ -9,6 +8,7 @@ import {
   OnDestroy,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
@@ -17,10 +17,11 @@ import { LIBERA_UI_TEXT } from '../../text';
 @Component({
   selector: 'lib-input-date',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './input-date.component.html',
   styleUrls: ['./input-date.component.css', '../font.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputDateComponent), multi: true },
   ],

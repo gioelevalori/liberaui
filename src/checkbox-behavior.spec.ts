@@ -5,17 +5,19 @@ describe('Checkbox interaction', () => {
   it('keeps native state, accessible name, and change output synchronized', () => {
     const fixture = TestBed.createComponent(InputCheckboxComponent);
     fixture.componentInstance.label = 'Enable notifications';
-    const changed = spyOn(fixture.componentInstance.checkedChange, 'emit');
+    const changed = vi
+      .spyOn(fixture.componentInstance.checkedChange, 'emit')
+      .mockReturnValue(undefined);
     fixture.detectChanges();
     const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
     expect(input.getAttribute('aria-label')).toBe('Enable notifications');
-    expect(input.checked).toBeTrue();
+    expect(input.checked).toBe(true);
     input.click();
     fixture.detectChanges();
-    expect(fixture.componentInstance.checked).toBeFalse();
+    expect(fixture.componentInstance.checked).toBe(false);
     expect(changed).toHaveBeenCalledWith(false);
     fixture.componentInstance.disabled = true;
     fixture.detectChanges();
-    expect(input.disabled).toBeTrue();
+    expect(input.disabled).toBe(true);
   });
 });

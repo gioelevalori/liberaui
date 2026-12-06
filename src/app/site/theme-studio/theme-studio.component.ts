@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonComponent } from '../../../../projects/libera-ui/src/lib/components/button/button.component';
@@ -18,6 +18,7 @@ import {
   standalone: true,
   imports: [CommonModule, FormsModule, ButtonComponent, SwitchComponent, CodeComponent],
   templateUrl: './theme-studio.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './theme-studio.component.css',
 })
 export class ThemeStudioComponent {

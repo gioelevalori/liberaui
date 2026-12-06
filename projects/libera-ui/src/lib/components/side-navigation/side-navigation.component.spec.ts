@@ -41,7 +41,7 @@ describe('SideNavigationComponent', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(query('nav').hidden).toBeTrue();
+    expect(query('nav').hidden).toBe(true);
     expect(document.activeElement).toBe(trigger);
   });
 

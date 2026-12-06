@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
 export interface BreadcrumbItem {
@@ -14,17 +13,21 @@ export interface BreadcrumbItem {
 @Component({
   selector: 'lib-breadcrumb',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `<nav [attr.aria-label]="label">
     <ol>
-      <li *ngFor="let item of items; let last = last">
-        <a *ngIf="!last && item.href; else current" [href]="item.href">{{ item.label }}</a>
-        <ng-template #current
-          ><span [attr.aria-current]="last ? 'page' : null">{{ item.label }}</span></ng-template
-        >
-      </li>
+      @for (item of items; track item; let last = $last) {
+        <li>
+          @if (!last && item.href) {
+            <a [href]="item.href">{{ item.label }}</a>
+          } @else {
+            <span [attr.aria-current]="last ? 'page' : null">{{ item.label }}</span>
+          }
+        </li>
+      }
     </ol>
   </nav>`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './breadcrumb.component.css',
 })
 export class BreadcrumbComponent {

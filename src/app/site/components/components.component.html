@@ -18,15 +18,16 @@
   </header>
   <div class="catalog-tools">
     <div class="catalog-categories" role="group" aria-label="Component category">
-      <button
-        *ngFor="let item of categories"
-        type="button"
-        [class.selected]="category === item"
-        [attr.aria-pressed]="category === item"
-        (click)="category = item"
-      >
-        {{ item }}
-      </button>
+      @for (item of categories; track item) {
+        <button
+          type="button"
+          [class.selected]="category === item"
+          [attr.aria-pressed]="category === item"
+          (click)="category = item"
+        >
+          {{ item }}
+        </button>
+      }
     </div>
     <label class="catalog-search"
       ><svg
@@ -50,178 +51,217 @@
     }}{{ query ? ' matching “' + query + '”' : ' to explore' }}
   </p>
   <div class="catalog-grid">
-    <article class="catalog-item" *ngFor="let item of filtered">
-      <div class="catalog-preview" [ngSwitch]="item.path">
-        <lib-tabs *ngSwitchCase="'/tabs'" [items]="previewTabs" label="Catalog tabs preview" />
-        <lib-accordion *ngSwitchCase="'/accordion'" [items]="previewQuestions" />
-        <lib-alert *ngSwitchCase="'/alert'" title="Ready to build" tone="success"
-          >Every detail has a place.</lib-alert
-        >
-        <div *ngSwitchCase="'/button'" class="catalog-button-preview">
-          <lib-button (click)="previewCount = previewCount + 1">{{
-            previewCount ? 'Clicked ' + previewCount : 'Build something'
-          }}</lib-button
-          ><lib-button variant="outline" size="compact" (click)="previewCount = previewCount + 1"
-            >Outline</lib-button
-          >
+    @for (item of filtered; track item) {
+      <article class="catalog-item">
+        <div class="catalog-preview">
+          @switch (item.path) {
+            @case ('/tabs') {
+              <lib-tabs [items]="previewTabs" label="Catalog tabs preview" />
+            }
+            @case ('/accordion') {
+              <lib-accordion [items]="previewQuestions" />
+            }
+            @case ('/alert') {
+              <lib-alert title="Ready to build" tone="success">Every detail has a place.</lib-alert>
+            }
+            @case ('/button') {
+              <div class="catalog-button-preview">
+                <lib-button (click)="previewCount = previewCount + 1">{{
+                  previewCount ? 'Clicked ' + previewCount : 'Build something'
+                }}</lib-button
+                ><lib-button
+                  variant="outline"
+                  size="compact"
+                  (click)="previewCount = previewCount + 1"
+                  >Outline</lib-button
+                >
+              </div>
+            }
+            @case ('/switch') {
+              <div class="catalog-switch-preview">
+                <span>Focus mode</span
+                ><lib-switch label="Focus mode preview" [(ngModel)]="previewChecked" />
+              </div>
+            }
+            @case ('/input-text') {
+              <lib-input-text placeholder="Your next idea" label="Text input preview" />
+            }
+            @case ('/input-number') {
+              <lib-input-number placeholder="12" [max]="100" label="Number input preview" />
+            }
+            @case ('/input-password') {
+              <lib-input-password placeholder="Your password" label="Password input preview" />
+            }
+            @case ('/input-date') {
+              <lib-input-date label="Date input preview" />
+            }
+            @case ('/input-file') {
+              <lib-input-file />
+            }
+            @case ('/input-textarea') {
+              <lib-input-textarea
+                placeholder="Leave room for the details."
+                label="Textarea preview"
+              />
+            }
+            @case ('/input-checkbox') {
+              <div class="catalog-checkbox">
+                <lib-input-checkbox label="Include the little details" /><span
+                  >Include the little details</span
+                >
+              </div>
+            }
+            @case ('/select') {
+              <lib-select
+                placeholder="Choose a framework"
+                label="Select preview"
+                [options]="[
+                  { value: 'angular', label: 'Angular' },
+                  { value: 'react', label: 'React' },
+                  { value: 'vue', label: 'Vue' },
+                ]"
+              />
+            }
+            @case ('/table') {
+              <lib-table
+                ><thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Button</td>
+                    <td>Ready</td>
+                  </tr>
+                  <tr>
+                    <td>Switch</td>
+                    <td>New</td>
+                  </tr>
+                </tbody></lib-table
+              >
+            }
+            @case ('/card') {
+              <lib-card
+                ><h3>Room for an idea.</h3>
+                <p>Give your content a place to live.</p></lib-card
+              >
+            }
+            @case ('/switch-theme') {
+              <lib-switch-theme />
+            }
+            @case ('/dialog') {
+              <lib-button variant="outline" (click)="previewDialog = true">Open dialog</lib-button>
+            }
+            @case ('/toast') {
+              <lib-button variant="outline" (click)="showPreviewToast()">Show toast</lib-button>
+            }
+            @case ('/tooltip') {
+              <lib-tooltip text="Short and helpful"
+                ><lib-button variant="outline">Hover or focus</lib-button></lib-tooltip
+              >
+            }
+            @case ('/menu') {
+              <lib-menu label="Actions" [items]="previewMenu" />
+            }
+            @case ('/data-table') {
+              <lib-data-table
+                rowKey="name"
+                rowHeader="name"
+                [columns]="previewColumns"
+                [rows]="previewRows"
+              />
+            }
+            @case ('/badge') {
+              <div class="catalog-inline">
+                Inbox <lib-badge [value]="8" tone="info" label="8 unread messages" />
+              </div>
+            }
+            @case ('/tag') {
+              <div class="catalog-inline">
+                <lib-tag tone="success">Published</lib-tag><lib-tag tone="warning">Draft</lib-tag>
+              </div>
+            }
+            @case ('/skeleton') {
+              <lib-skeleton [lines]="3" width="160px" />
+            }
+            @case ('/progress') {
+              <lib-progress-bar label="Progress preview" [value]="64" showValue visibleLabel />
+            }
+            @case ('/avatar') {
+              <div class="catalog-inline">
+                <lib-avatar name="Ada Lovelace" /><lib-avatar name="Grace Hopper" />
+              </div>
+            }
+            @case ('/slider') {
+              <lib-slider label="Volume" unit="%" [(ngModel)]="previewVolume" />
+            }
+            @case ('/breadcrumb') {
+              <lib-breadcrumb
+                label="Breadcrumb preview"
+                [items]="[{ label: 'Home', href: '#/' }, { label: 'Atlas' }]"
+              />
+            }
+            @case ('/drawer') {
+              <lib-button variant="outline" (click)="previewDrawer = true">Open drawer</lib-button>
+            }
+            @case ('/popover') {
+              <lib-popover label="Options">Room for quick settings.</lib-popover>
+            }
+            @case ('/multi-select') {
+              <lib-multi-select label="Fruit" [options]="previewFruit" [(ngModel)]="previewPicks" />
+            }
+            @case ('/radio-group') {
+              <lib-radio-group
+                label="Size"
+                orientation="horizontal"
+                [options]="previewSizes"
+                [(ngModel)]="previewSize"
+              />
+            }
+            @case ('/combobox') {
+              <lib-combobox
+                label="Combobox preview"
+                placeholder="Search fruit"
+                [options]="previewFruit"
+              />
+            }
+            @case ('/animations') {
+              <div class="catalog-motion-preview">
+                <span></span>
+                <p>Hover to move</p>
+              </div>
+            }
+          }
         </div>
-        <div *ngSwitchCase="'/switch'" class="catalog-switch-preview">
-          <span>Focus mode</span
-          ><lib-switch label="Focus mode preview" [(ngModel)]="previewChecked" />
+        <div class="catalog-description">
+          <a [routerLink]="item.path"
+            ><h2>{{ item.label }}</h2>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+          <p>{{ item.description }}</p>
+          <span>{{ item.category }}</span>
         </div>
-        <lib-input-text
-          *ngSwitchCase="'/input-text'"
-          placeholder="Your next idea"
-          label="Text input preview"
-        />
-        <lib-input-number
-          *ngSwitchCase="'/input-number'"
-          placeholder="12"
-          [max]="100"
-          label="Number input preview"
-        />
-        <lib-input-password
-          *ngSwitchCase="'/input-password'"
-          placeholder="Your password"
-          label="Password input preview"
-        />
-        <lib-input-date *ngSwitchCase="'/input-date'" label="Date input preview" />
-        <lib-input-file *ngSwitchCase="'/input-file'" />
-        <lib-input-textarea
-          *ngSwitchCase="'/input-textarea'"
-          placeholder="Leave room for the details."
-          label="Textarea preview"
-        />
-        <div *ngSwitchCase="'/input-checkbox'" class="catalog-checkbox">
-          <lib-input-checkbox label="Include the little details" /><span
-            >Include the little details</span
-          >
-        </div>
-        <lib-select
-          *ngSwitchCase="'/select'"
-          placeholder="Choose a framework"
-          label="Select preview"
-          [options]="[
-            { value: 'angular', label: 'Angular' },
-            { value: 'react', label: 'React' },
-            { value: 'vue', label: 'Vue' },
-          ]"
-        />
-        <lib-table *ngSwitchCase="'/table'"
-          ><thead>
-            <tr>
-              <th>Component</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Button</td>
-              <td>Ready</td>
-            </tr>
-            <tr>
-              <td>Switch</td>
-              <td>New</td>
-            </tr>
-          </tbody></lib-table
-        >
-        <lib-card *ngSwitchCase="'/card'"
-          ><h3>Room for an idea.</h3>
-          <p>Give your content a place to live.</p></lib-card
-        >
-        <lib-switch-theme *ngSwitchCase="'/switch-theme'" />
-        <lib-button *ngSwitchCase="'/dialog'" variant="outline" (click)="previewDialog = true"
-          >Open dialog</lib-button
-        >
-        <lib-button *ngSwitchCase="'/toast'" variant="outline" (click)="showPreviewToast()"
-          >Show toast</lib-button
-        >
-        <lib-tooltip *ngSwitchCase="'/tooltip'" text="Short and helpful"
-          ><lib-button variant="outline">Hover or focus</lib-button></lib-tooltip
-        >
-        <lib-menu *ngSwitchCase="'/menu'" label="Actions" [items]="previewMenu" />
-        <lib-data-table
-          *ngSwitchCase="'/data-table'"
-          rowKey="name"
-          rowHeader="name"
-          [columns]="previewColumns"
-          [rows]="previewRows"
-        />
-        <div *ngSwitchCase="'/badge'" class="catalog-inline">
-          Inbox <lib-badge [value]="8" tone="info" label="8 unread messages" />
-        </div>
-        <div *ngSwitchCase="'/tag'" class="catalog-inline">
-          <lib-tag tone="success">Published</lib-tag><lib-tag tone="warning">Draft</lib-tag>
-        </div>
-        <lib-skeleton *ngSwitchCase="'/skeleton'" [lines]="3" width="160px" />
-        <lib-progress-bar
-          *ngSwitchCase="'/progress'"
-          label="Progress preview"
-          [value]="64"
-          showValue
-          visibleLabel
-        />
-        <div *ngSwitchCase="'/avatar'" class="catalog-inline">
-          <lib-avatar name="Ada Lovelace" /><lib-avatar name="Grace Hopper" />
-        </div>
-        <lib-slider *ngSwitchCase="'/slider'" label="Volume" unit="%" [(ngModel)]="previewVolume" />
-        <lib-breadcrumb
-          *ngSwitchCase="'/breadcrumb'"
-          label="Breadcrumb preview"
-          [items]="[{ label: 'Home', href: '#/' }, { label: 'Atlas' }]"
-        />
-        <lib-button *ngSwitchCase="'/drawer'" variant="outline" (click)="previewDrawer = true"
-          >Open drawer</lib-button
-        >
-        <lib-popover *ngSwitchCase="'/popover'" label="Options"
-          >Room for quick settings.</lib-popover
-        >
-        <lib-multi-select
-          *ngSwitchCase="'/multi-select'"
-          label="Fruit"
-          [options]="previewFruit"
-          [(ngModel)]="previewPicks"
-        />
-        <lib-radio-group
-          *ngSwitchCase="'/radio-group'"
-          label="Size"
-          orientation="horizontal"
-          [options]="previewSizes"
-          [(ngModel)]="previewSize"
-        />
-        <lib-combobox
-          *ngSwitchCase="'/combobox'"
-          label="Combobox preview"
-          placeholder="Search fruit"
-          [options]="previewFruit"
-        />
-        <div *ngSwitchCase="'/animations'" class="catalog-motion-preview">
-          <span></span>
-          <p>Hover to move</p>
-        </div>
-      </div>
-      <div class="catalog-description">
-        <a [routerLink]="item.path"
-          ><h2>{{ item.label }}</h2>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <path d="M7 17 17 7M7 7h10v10" /></svg
-        ></a>
-        <p>{{ item.description }}</p>
-        <span>{{ item.category }}</span>
-      </div>
-    </article>
+      </article>
+    }
   </div>
-  <div *ngIf="!filtered.length" class="catalog-empty">
-    <h2>No components found.</h2>
-    <p>Try a different word or reset the category.</p>
-    <lib-button variant="outline" (click)="query = ''; category = 'All'">Clear filters</lib-button>
-  </div>
+  @if (!filtered.length) {
+    <div class="catalog-empty">
+      <h2>No components found.</h2>
+      <p>Try a different word or reset the category.</p>
+      <lib-button variant="outline" (click)="query = ''; category = 'All'"
+        >Clear filters</lib-button
+      >
+    </div>
+  }
   <p class="catalog-note">
     The previews use the library components and the same shared theme as this site. The motion tile
     illustrates the transition pattern.

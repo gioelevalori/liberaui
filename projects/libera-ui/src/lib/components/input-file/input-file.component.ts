@@ -1,5 +1,5 @@
 import { IconComponent } from '../icon/icon.component';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
 @Component({
@@ -7,6 +7,7 @@ import { LIBERA_UI_TEXT } from '../../text';
   standalone: true,
   imports: [IconComponent],
   templateUrl: './input-file.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrls: ['./input-file.component.css', '../font.css'],
 })
 export class InputFileComponent {

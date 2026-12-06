@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FixedSideBarComponent } from '../../../../projects/libera-ui/src/lib/components/fixed-side-bar/fixed-side-bar.component';
 
 @Component({
@@ -6,6 +6,7 @@ import { FixedSideBarComponent } from '../../../../projects/libera-ui/src/lib/co
   standalone: true,
   imports: [FixedSideBarComponent],
   templateUrl: './fixed-side-bar-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fixed-side-bar-site.component.css',
 })
 export class FixedSideBarSiteComponent {}

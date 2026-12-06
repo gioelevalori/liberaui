@@ -8,13 +8,13 @@ describe('Button states', () => {
     fixture.componentInstance.loading = true;
     fixture.detectChanges();
     const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
-    expect(button.disabled).toBeTrue();
+    expect(button.disabled).toBe(true);
     expect(button.getAttribute('aria-busy')).toBe('true');
     expect(button.getAttribute('data-variant')).toBe('outline');
     expect(button.type).toBe('button');
     fixture.componentInstance.loading = false;
     fixture.detectChanges();
-    expect(button.disabled).toBeFalse();
+    expect(button.disabled).toBe(false);
     expect(button.getAttribute('aria-busy')).toBe('false');
   });
 });

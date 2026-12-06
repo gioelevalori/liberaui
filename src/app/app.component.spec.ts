@@ -16,12 +16,12 @@ describe('AppComponent', () => {
   it('defaults to Glass for new visitors and respects an explicit saved Essential choice', () => {
     localStorage.removeItem('liberaui-material');
     const first = TestBed.createComponent(AppComponent);
-    expect(first.componentInstance.glass).toBeTrue();
-    expect(document.body.classList.contains('lib-glass')).toBeTrue();
+    expect(first.componentInstance.glass).toBe(true);
+    expect(document.body.classList.contains('lib-glass')).toBe(true);
     first.componentInstance.toggleMaterial();
     expect(localStorage.getItem('liberaui-material')).toBe('solid');
     const returning = TestBed.createComponent(AppComponent);
-    expect(returning.componentInstance.glass).toBeFalse();
+    expect(returning.componentInstance.glass).toBe(false);
   });
   it('renders the LiberaUI brand and mobile navigation control', () => {
     const fixture = TestBed.createComponent(AppComponent);
@@ -33,6 +33,6 @@ describe('AppComponent', () => {
     toggle.click();
     fixture.detectChanges();
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(element.querySelector('.docs-nav')?.classList.contains('is-open')).toBeTrue();
+    expect(element.querySelector('.docs-nav')?.classList.contains('is-open')).toBe(true);
   });
 });

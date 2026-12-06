@@ -57,19 +57,22 @@
           }}
         </legend>
         <div class="swatches">
-          <button
-            *ngFor="let palette of palettes"
-            type="button"
-            class="swatch"
-            [style.background-color]="palette.value"
-            [class.selected]="accent === palette.value"
-            [disabled]="variant !== 'solid' && variant !== 'outline'"
-            [attr.aria-label]="palette.name"
-            [attr.aria-pressed]="accent === palette.value"
-            (click)="accent = palette.value"
-          >
-            <span *ngIf="accent === palette.value">Selected</span>
-          </button>
+          @for (palette of palettes; track palette) {
+            <button
+              type="button"
+              class="swatch"
+              [style.background-color]="palette.value"
+              [class.selected]="accent === palette.value"
+              [disabled]="variant !== 'solid' && variant !== 'outline'"
+              [attr.aria-label]="palette.name"
+              [attr.aria-pressed]="accent === palette.value"
+              (click)="accent = palette.value"
+            >
+              @if (accent === palette.value) {
+                <span>Selected</span>
+              }
+            </button>
+          }
         </div>
       </fieldset>
       <label for="radius"

@@ -1,5 +1,10 @@
-import { CommonModule } from '@angular/common';
-import { booleanAttribute, Component, forwardRef, Input } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  forwardRef,
+  Input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
 
@@ -9,9 +14,11 @@ import { FormValueControl } from '../form-value-control';
   standalone: true,
   template: `<label class="lib-slider">
     <span class="lib-slider-head"
-      ><span>{{ label }}</span
-      ><output *ngIf="showValue">{{ valueText }}</output></span
-    >
+      ><span>{{ label }}</span>
+      @if (showValue) {
+        <output>{{ valueText }}</output>
+      }
+    </span>
     <input
       type="range"
       [min]="min"
@@ -26,7 +33,8 @@ import { FormValueControl } from '../form-value-control';
     />
   </label>`,
   styleUrl: './slider.component.css',
-  imports: [CommonModule],
+  imports: [],
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SliderComponent), multi: true },
   ],

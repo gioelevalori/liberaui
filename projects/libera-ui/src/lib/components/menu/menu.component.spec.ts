@@ -1,10 +1,11 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuComponent, MenuItem } from './menu.component';
 
 @Component({
   standalone: true,
   imports: [MenuComponent],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `<lib-menu label="Actions" [items]="items" (itemSelected)="selected = $event.id" />`,
 })
 class HostComponent {
@@ -39,7 +40,7 @@ describe('MenuComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
@@ -58,7 +59,7 @@ describe('MenuComponent', () => {
 
   it('opens on click and focuses the first item', async () => {
     await openByClick();
-    expect(isOpen()).toBeTrue();
+    expect(isOpen()).toBe(true);
     expect(trigger().getAttribute('aria-expanded')).toBe('true');
     expect(document.activeElement).toBe(items()[0]);
   });
@@ -99,7 +100,7 @@ describe('MenuComponent', () => {
     await openByClick();
     key(items()[0], 'Escape');
     await fixture.whenStable();
-    expect(isOpen()).toBeFalse();
+    expect(isOpen()).toBe(false);
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(trigger());
   });
@@ -107,18 +108,18 @@ describe('MenuComponent', () => {
   it('closes on Tab without trapping focus', async () => {
     await openByClick();
     key(items()[0], 'Tab');
-    expect(isOpen()).toBeFalse();
+    expect(isOpen()).toBe(false);
   });
 
   it('selects enabled items and ignores disabled ones', async () => {
     await openByClick();
     items()[1].click();
-    expect(isOpen()).toBeTrue();
+    expect(isOpen()).toBe(true);
     expect(fixture.componentInstance.selected).toBe('');
     items()[2].click();
     await fixture.whenStable();
     expect(fixture.componentInstance.selected).toBe('duplicate');
-    expect(isOpen()).toBeFalse();
+    expect(isOpen()).toBe(false);
     expect(document.activeElement).toBe(trigger());
   });
 });

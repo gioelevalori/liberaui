@@ -6,6 +6,7 @@ import {
   inject,
   Input,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
@@ -17,6 +18,7 @@ import { LIBERA_UI_TEXT } from '../../text';
   templateUrl: './input-password.component.html',
   styleUrls: ['../form-control.css', './input-password.component.css', '../font.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

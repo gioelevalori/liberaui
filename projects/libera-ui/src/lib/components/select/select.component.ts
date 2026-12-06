@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   booleanAttribute,
   Component,
@@ -8,6 +7,7 @@ import {
   Input,
   Output,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
@@ -19,10 +19,11 @@ export interface SelectOption {
 @Component({
   selector: 'lib-select',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './select.component.html',
   styleUrls: ['../form-control.css', '../font.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SelectComponent), multi: true },
   ],

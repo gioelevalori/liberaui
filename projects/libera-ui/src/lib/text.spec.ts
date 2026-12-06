@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ComboboxComponent } from './components/combobox/combobox.component';
 import { DataTableComponent } from './components/data-table/data-table.component';
@@ -8,6 +8,7 @@ import { provideLiberaUiText } from './text';
 @Component({
   standalone: true,
   imports: [ComboboxComponent, DataTableComponent, DialogComponent],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `
     <lib-combobox label="Paese" [options]="[]" />
     <lib-combobox label="Città" emptyText="Nessuna città" [options]="[]" />
@@ -33,7 +34,7 @@ describe('provideLiberaUiText', () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         provideLiberaUiText({
           search: 'Cerca',
           noResults: 'Nessun risultato',

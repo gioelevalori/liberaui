@@ -6,6 +6,7 @@ import {
   inject,
   Input,
   Output,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -14,6 +15,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   standalone: true,
   templateUrl: './switch.component.html',
   styleUrl: './switch.component.css',
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SwitchComponent), multi: true },
   ],

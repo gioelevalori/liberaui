@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { Toast, ToastService } from './toast.service';
 import { LIBERA_UI_TEXT } from '../../text';
@@ -8,8 +7,9 @@ import { LIBERA_UI_TEXT } from '../../text';
 @Component({
   selector: 'lib-toast-outlet',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './toast.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './toast.component.css',
 })
 export class ToastOutletComponent {

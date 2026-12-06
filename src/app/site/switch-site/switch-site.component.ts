@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SwitchComponent } from '../../../../projects/libera-ui/src/lib/components/switch/switch.component';
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
@@ -7,6 +7,7 @@ import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components
   selector: 'lib-switch-site',
   standalone: true,
   imports: [FormsModule, SwitchComponent, CodeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './switch-site.component.html',
 })
 export class SwitchSiteComponent {

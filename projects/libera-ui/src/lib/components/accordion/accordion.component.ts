@@ -1,5 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { booleanAttribute, Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 export interface AccordionItem {
   id: string;
   title: string;
@@ -9,8 +15,9 @@ export interface AccordionItem {
 @Component({
   selector: 'lib-accordion',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './accordion.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './accordion.component.css',
 })
 export class AccordionComponent {

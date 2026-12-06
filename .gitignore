@@ -46,3 +46,6 @@ Thumbs.db
 
 # Local design tooling
 .impeccable/
+
+# Vitest browser mode artifacts
+/.vitest

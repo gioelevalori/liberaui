@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
@@ -12,6 +12,7 @@ import {
   standalone: true,
   imports: [CommonModule, RouterModule, ButtonComponent, CodeComponent],
   templateUrl: './button-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './button-site.component.css',
 })
 export class ButtonSiteComponent {

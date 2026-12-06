@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ToastOutletComponent } from './toast.component';
 import { ToastService } from './toast.service';
@@ -7,36 +7,36 @@ describe('ToastService and ToastOutletComponent', () => {
   let service: ToastService;
 
   beforeEach(() => {
-    jasmine.clock().install();
-    jasmine.clock().mockDate(new Date(2026, 0, 1));
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 0, 1));
     TestBed.configureTestingModule({
       imports: [ToastOutletComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     service = TestBed.inject(ToastService);
   });
 
-  afterEach(() => jasmine.clock().uninstall());
+  afterEach(() => vi.useRealTimers());
 
   it('dismisses toasts after their duration and keeps sticky ones', () => {
     service.show({ message: 'Saved', duration: 1000 });
     const sticky = service.show({ message: 'Offline', duration: 0 });
-    jasmine.clock().tick(999);
+    vi.advanceTimersByTime(999);
     expect(service.toasts().length).toBe(2);
-    jasmine.clock().tick(1);
+    vi.advanceTimersByTime(1);
     expect(service.toasts().map((t) => t.id)).toEqual([sticky]);
   });
 
   it('pauses the timer and resumes with the remaining time', () => {
     const id = service.show({ message: 'Saved', duration: 1000 });
-    jasmine.clock().tick(600);
+    vi.advanceTimersByTime(600);
     service.pause(id);
-    jasmine.clock().tick(5000);
+    vi.advanceTimersByTime(5000);
     expect(service.toasts().length).toBe(1);
     service.resume(id);
-    jasmine.clock().tick(399);
+    vi.advanceTimersByTime(399);
     expect(service.toasts().length).toBe(1);
-    jasmine.clock().tick(1);
+    vi.advanceTimersByTime(1);
     expect(service.toasts().length).toBe(0);
   });
 
@@ -68,10 +68,10 @@ describe('ToastService and ToastOutletComponent', () => {
     fixture.detectChanges();
     const toast: HTMLElement = fixture.nativeElement.querySelector('.lib-toast');
     toast.dispatchEvent(new FocusEvent('focusin'));
-    jasmine.clock().tick(2000);
+    vi.advanceTimersByTime(2000);
     expect(service.toasts().length).toBe(1);
     toast.dispatchEvent(new FocusEvent('focusout'));
-    jasmine.clock().tick(1000);
+    vi.advanceTimersByTime(1000);
     expect(service.toasts().length).toBe(0);
   });
 });
@@ -80,7 +80,7 @@ describe('ToastOutletComponent without zone.js', () => {
   it('renders toasts shown from outside a template event', async () => {
     TestBed.configureTestingModule({
       imports: [ToastOutletComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     const fixture = TestBed.createComponent(ToastOutletComponent);
     await fixture.whenStable();

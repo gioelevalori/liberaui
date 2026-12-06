@@ -22,7 +22,7 @@ describe('PlaygroundComponent', () => {
     const button = element.querySelector<HTMLButtonElement>('.preview-stage button')!;
     expect(button.textContent?.trim()).toBe('Ship it');
     expect(button.style.borderRadius).toBe('24px');
-    expect(button.disabled).toBeTrue();
+    expect(button.disabled).toBe(true);
     const examples = element.querySelectorAll('lib-code code');
     const code = examples[examples.length - 1].textContent!;
     expect(code).toContain('[radius]="24"');
@@ -38,7 +38,7 @@ describe('PlaygroundComponent', () => {
     component.clicks = 3;
     component.radius = 0;
     component.reset();
-    expect(component.disabled).toBeFalse();
+    expect(component.disabled).toBe(false);
     expect(component.clicks).toBe(0);
     expect(component.radius).toBe(12);
     expect(component.label).toBe('Create something');

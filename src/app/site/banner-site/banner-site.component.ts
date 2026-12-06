@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/components/animations/animations.component';
 import { BannerComponent } from '../../../../projects/libera-ui/src/lib/components/banner/banner.component';
 
@@ -7,6 +7,7 @@ import { BannerComponent } from '../../../../projects/libera-ui/src/lib/componen
   standalone: true,
   imports: [BannerComponent, AnimationsComponent],
   templateUrl: './banner-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './banner-site.component.css',
 })
 export class BannerSiteComponent {}

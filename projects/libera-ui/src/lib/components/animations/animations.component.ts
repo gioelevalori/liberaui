@@ -1,10 +1,19 @@
-import { Component, ElementRef, Inject, Input, PLATFORM_ID, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Inject,
+  Input,
+  PLATFORM_ID,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'lib-animations',
   standalone: true,
   templateUrl: './animations.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrls: ['./animations.component.css'],
 })
 export class AnimationsComponent {

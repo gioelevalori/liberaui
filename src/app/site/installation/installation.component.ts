@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AnimationsComponent } from '../../../../projects/libera-ui/src/lib/components/animations/animations.component';
 import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components/code/code.component';
@@ -8,6 +8,7 @@ import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components
   standalone: true,
   imports: [AnimationsComponent, CodeComponent, RouterModule],
   templateUrl: './installation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './installation.component.css',
 })
 export class InstallationComponent {

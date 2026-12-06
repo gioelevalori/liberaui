@@ -24,22 +24,23 @@
   [id]="uid + '-panel'"
   (toggle)="onToggle($event)"
 >
-  <input
-    #filterInput
-    *ngIf="filterable"
-    type="text"
-    role="combobox"
-    aria-autocomplete="list"
-    aria-expanded="true"
-    autocomplete="off"
-    [attr.aria-label]="filterLabel"
-    [attr.aria-controls]="uid + '-list'"
-    [attr.aria-activedescendant]="filtered.length ? optionId(active) : null"
-    [placeholder]="filterLabel"
-    [value]="query"
-    (input)="onFilter($event)"
-    (keydown)="onKeydown($event)"
-  />
+  @if (filterable) {
+    <input
+      #filterInput
+      type="text"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-expanded="true"
+      autocomplete="off"
+      [attr.aria-label]="filterLabel"
+      [attr.aria-controls]="uid + '-list'"
+      [attr.aria-activedescendant]="filtered.length ? optionId(active) : null"
+      [placeholder]="filterLabel"
+      [value]="query"
+      (input)="onFilter($event)"
+      (keydown)="onKeydown($event)"
+    />
+  }
   <ul
     #list
     role="listbox"
@@ -50,20 +51,25 @@
     [attr.aria-activedescendant]="!filterable && filtered.length ? optionId(active) : null"
     (keydown)="filterable ? null : onKeydown($event)"
   >
-    <li
-      *ngFor="let option of filtered; let i = index"
-      role="option"
-      [id]="optionId(i)"
-      [class.active]="i === active"
-      [attr.aria-selected]="isSelected(option)"
-      (mousedown)="$event.preventDefault()"
-      (click)="active = i; toggle(option)"
-    >
-      <span class="check" aria-hidden="true"></span>{{ option.label }}
-    </li>
+    @for (option of filtered; track option; let i = $index) {
+      <li
+        role="option"
+        [id]="optionId(i)"
+        [class.active]="i === active"
+        [attr.aria-selected]="isSelected(option)"
+        (mousedown)="$event.preventDefault()"
+        (click)="active = i; toggle(option)"
+      >
+        <span class="check" aria-hidden="true"></span>{{ option.label }}
+      </li>
+    }
   </ul>
-  <p *ngIf="!filtered.length" class="lib-multi-select-empty" role="status">{{ emptyText }}</p>
-  <footer *ngIf="selected.length">
-    <button type="button" (click)="clear()">{{ clearLabel }}</button>
-  </footer>
+  @if (!filtered.length) {
+    <p class="lib-multi-select-empty" role="status">{{ emptyText }}</p>
+  }
+  @if (selected.length) {
+    <footer>
+      <button type="button" (click)="clear()">{{ clearLabel }}</button>
+    </footer>
+  }
 </div>

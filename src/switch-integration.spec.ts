@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { SwitchComponent } from '../projects/libera-ui/src/lib/components/switch/switch.component';
@@ -6,6 +6,7 @@ import { SwitchComponent } from '../projects/libera-ui/src/lib/components/switch
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, SwitchComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<lib-switch label="Focus mode" [formControl]="control" />`,
 })
 class SwitchHost {
@@ -20,15 +21,15 @@ describe('Switch forms integration', () => {
     expect(button.getAttribute('aria-checked')).toBe('false');
     button.click();
     fixture.detectChanges();
-    expect(fixture.componentInstance.control.value).toBeTrue();
+    expect(fixture.componentInstance.control.value).toBe(true);
     expect(button.getAttribute('aria-checked')).toBe('true');
     fixture.componentInstance.control.setValue(false);
     fixture.detectChanges();
     expect(button.getAttribute('aria-checked')).toBe('false');
     fixture.componentInstance.control.disable();
     fixture.detectChanges();
-    expect(button.disabled).toBeTrue();
+    expect(button.disabled).toBe(true);
     button.click();
-    expect(fixture.componentInstance.control.value).toBeFalse();
+    expect(fixture.componentInstance.control.value).toBe(false);
   });
 });

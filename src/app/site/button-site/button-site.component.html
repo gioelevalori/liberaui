@@ -10,12 +10,11 @@
   <h2>Variants</h2>
   <p>Choose hierarchy without creating a separate component.</p>
   <div class="component-demo button-variant-demo">
-    <lib-button
-      *ngFor="let variant of variants"
-      [variant]="variant"
-      (click)="activated = variant"
-      >{{ variant | titlecase }}</lib-button
-    >
+    @for (variant of variants; track variant) {
+      <lib-button [variant]="variant" (click)="activated = variant">{{
+        variant | titlecase
+      }}</lib-button>
+    }
   </div>
   <p class="example-status" role="status">
     {{ activated ? (activated | titlecase) + ' button activated.' : 'Try any variant.' }}

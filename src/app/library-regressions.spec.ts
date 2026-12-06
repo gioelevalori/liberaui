@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { InputTextComponent } from '../../projects/libera-ui/src/lib/components/input-text/input-text.component';
@@ -24,6 +24,7 @@ import { AlertComponent } from '../../projects/libera-ui/src/lib/components/aler
     InputCheckboxComponent,
     SelectComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<lib-input-text [formControl]="text" /><lib-input-number
       [formControl]="number"
     /><lib-input-password [formControl]="password" /><lib-input-textarea
@@ -77,10 +78,10 @@ describe('Angular forms regressions', () => {
     input.dispatchEvent(new Event('input'));
     input.dispatchEvent(new Event('blur'));
     expect(host.text.value).toBe('Edited');
-    expect(host.text.touched).toBeTrue();
+    expect(host.text.touched).toBe(true);
     const number = el.querySelector<HTMLInputElement>('lib-input-number input')!;
-    expect(number.hasAttribute('max')).toBeFalse();
-    expect(number.hasAttribute('min')).toBeFalse();
+    expect(number.hasAttribute('max')).toBe(false);
+    expect(number.hasAttribute('min')).toBe(false);
     number.value = '';
     number.dispatchEvent(new Event('input'));
     expect(host.number.value).toBeNull();
@@ -89,7 +90,7 @@ describe('Angular forms regressions', () => {
     expect(input.value).toBe('Programmatic');
     host.text.disable();
     fixture.detectChanges();
-    expect(input.disabled).toBeTrue();
+    expect(input.disabled).toBe(true);
   });
   it('supports checkbox forms and password reveal without changing the password', () => {
     const fixture = TestBed.createComponent(FormHost);
@@ -97,7 +98,7 @@ describe('Angular forms regressions', () => {
     const el: HTMLElement = fixture.nativeElement;
     const check = el.querySelector<HTMLInputElement>('lib-input-checkbox input')!;
     check.click();
-    expect(fixture.componentInstance.checked.value).toBeTrue();
+    expect(fixture.componentInstance.checked.value).toBe(true);
     const password = el.querySelector<HTMLInputElement>('lib-input-password input')!;
     expect(password.type).toBe('password');
     el.querySelector<HTMLButtonElement>('lib-input-password button')!.click();
@@ -135,7 +136,7 @@ describe('New interface patterns', () => {
     expect(document.activeElement).toBe(buttons[2]);
     expect(
       fixture.nativeElement.querySelector('#' + buttons[2].getAttribute('aria-controls')).hidden,
-    ).toBeFalse();
+    ).toBe(false);
     buttons[2].dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }),
     );
@@ -190,12 +191,12 @@ describe('Themed date picker', () => {
     const el: HTMLElement = fixture.nativeElement;
     el.querySelector<HTMLButtonElement>('.lib-date-trigger')!.click();
     fixture.detectChanges();
-    expect(el.querySelector('.lib-date-picker')!.matches(':popover-open')).toBeTrue();
+    expect(el.querySelector('.lib-date-picker')!.matches(':popover-open')).toBe(true);
     el.querySelector<HTMLButtonElement>('[data-date="2026-10-26"]')!.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.date.value).toBe('2026-10-26');
-    expect(fixture.componentInstance.date.touched).toBeTrue();
-    expect(el.querySelector('.lib-date-picker')!.matches(':popover-open')).toBeFalse();
+    expect(fixture.componentInstance.date.touched).toBe(true);
+    expect(el.querySelector('.lib-date-picker')!.matches(':popover-open')).toBe(false);
     fixture.destroy();
   });
   it('handles leap years, month boundaries and date limits', () => {
@@ -208,7 +209,7 @@ describe('Themed date picker', () => {
     c.toggle();
     fixture.detectChanges();
     expect(c.days.filter(Boolean).length).toBe(29);
-    expect(c.unavailable(new Date(2024, 1, 9))).toBeTrue();
+    expect(c.unavailable(new Date(2024, 1, 9))).toBe(true);
     c.navigate(
       new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }),
       new Date(2024, 1, 29),

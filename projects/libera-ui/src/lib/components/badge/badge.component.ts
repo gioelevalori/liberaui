@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, Input } from '@angular/core';
+import { booleanAttribute, Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 export type StatusTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
@@ -14,6 +14,7 @@ export type StatusTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
     [attr.role]="label ? 'img' : null"
     >{{ dot ? '' : display }}</span
   >`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './badge.component.css',
 })
 export class BadgeComponent {

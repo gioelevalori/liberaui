@@ -12,7 +12,7 @@ import { SelectComponent } from '../../../../projects/libera-ui/src/lib/componen
 import { CardComponent } from '../../../../projects/libera-ui/src/lib/components/card/card.component';
 import { TableComponent } from '../../../../projects/libera-ui/src/lib/components/table/table.component';
 import { SwitchThemeComponent } from '../../../../projects/libera-ui/src/lib/components/switch-theme/switch-theme.component';
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DataTableComponent } from '../../../../projects/libera-ui/src/lib/components/data-table/data-table.component';
 import { BadgeComponent } from '../../../../projects/libera-ui/src/lib/components/badge/badge.component';
 import { TagComponent } from '../../../../projects/libera-ui/src/lib/components/tag/tag.component';
@@ -30,7 +30,7 @@ import { TooltipComponent } from '../../../../projects/libera-ui/src/lib/compone
 import { MenuComponent } from '../../../../projects/libera-ui/src/lib/components/menu/menu.component';
 import { RadioGroupComponent } from '../../../../projects/libera-ui/src/lib/components/radio-group/radio-group.component';
 import { ComboboxComponent } from '../../../../projects/libera-ui/src/lib/components/combobox/combobox.component';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -42,7 +42,6 @@ import { SwitchComponent } from '../../../../projects/libera-ui/src/lib/componen
   selector: 'lib-components',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     RouterModule,
     ButtonComponent,
@@ -79,6 +78,7 @@ import { SwitchComponent } from '../../../../projects/libera-ui/src/lib/componen
     MultiSelectComponent,
   ],
   templateUrl: './components.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './components.component.css',
 })
 export class ComponentsComponent {

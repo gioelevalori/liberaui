@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
@@ -17,6 +17,7 @@ import { SliderComponent } from './slider/slider.component';
     PopoverComponent,
     SliderComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `
     <lib-breadcrumb
       [items]="[
@@ -56,7 +57,7 @@ describe('Navigation, overlay and input components', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     host = fixture.componentInstance;
@@ -160,12 +161,12 @@ describe('Navigation, overlay and input components', () => {
     opener.click();
     await fixture.whenStable();
     const dialog = q<HTMLDialogElement>('lib-drawer dialog');
-    expect(dialog.matches(':modal')).toBeTrue();
+    expect(dialog.matches(':modal')).toBe(true);
     expect(q('lib-drawer').getAttribute('data-position')).toBe('start');
     expect(q('lib-drawer .lib-dialog-close').getAttribute('aria-label')).toBe('Close panel');
     dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
     await fixture.whenStable();
-    expect(host.drawer).toBeFalse();
+    expect(host.drawer).toBe(false);
     expect(document.activeElement).toBe(opener);
   });
 });

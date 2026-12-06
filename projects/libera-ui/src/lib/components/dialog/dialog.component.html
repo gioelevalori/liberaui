@@ -11,17 +11,20 @@
     <header>
       <div>
         <h2 [id]="uid + '-title'">{{ title }}</h2>
-        <p *ngIf="description" [id]="uid + '-description'">{{ description }}</p>
+        @if (description) {
+          <p [id]="uid + '-description'">{{ description }}</p>
+        }
       </div>
-      <button
-        *ngIf="dismissible"
-        type="button"
-        class="lib-dialog-close"
-        [attr.aria-label]="closeLabel"
-        (click)="dismiss()"
-      >
-        <lib-icon name="close" [size]="16" />
-      </button>
+      @if (dismissible) {
+        <button
+          type="button"
+          class="lib-dialog-close"
+          [attr.aria-label]="closeLabel"
+          (click)="dismiss()"
+        >
+          <lib-icon name="close" [size]="16" />
+        </button>
+      }
     </header>
     <div class="lib-dialog-body"><ng-content /></div>
     <footer><ng-content select="[dialog-actions]" /></footer>

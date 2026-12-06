@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputTextComponent } from '../../../../projects/libera-ui/src/lib/components/input-text/input-text.component';
 import { InputNumberComponent } from '../../../../projects/libera-ui/src/lib/components/input-number/input-number.component';
@@ -13,7 +13,6 @@ import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components
   selector: 'lib-forms-lab',
   standalone: true,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     InputTextComponent,
     InputNumberComponent,
@@ -25,6 +24,7 @@ import { CodeComponent } from '../../../../projects/libera-ui/src/lib/components
     CodeComponent,
   ],
   templateUrl: './forms-lab.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './forms-lab.component.css',
 })
 export class FormsLabComponent {

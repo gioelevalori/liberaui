@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   booleanAttribute,
   Component,
@@ -7,6 +6,7 @@ import {
   Input,
   OnChanges,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
@@ -22,10 +22,11 @@ let nextComboboxId = 0;
 @Component({
   selector: 'lib-combobox',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './combobox.component.html',
   styleUrls: ['../form-control.css', './combobox.component.css', '../font.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ComboboxComponent), multi: true },
   ],

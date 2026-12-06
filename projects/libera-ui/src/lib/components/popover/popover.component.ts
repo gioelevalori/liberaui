@@ -1,4 +1,12 @@
-import { ChangeDetectorRef, Component, ElementRef, inject, Input, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  inject,
+  Input,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
 let nextPopoverId = 0;
@@ -32,6 +40,7 @@ let nextPopoverId = 0;
     >
       <ng-content />
     </div>`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './popover.component.css',
 })
 export class PopoverComponent {

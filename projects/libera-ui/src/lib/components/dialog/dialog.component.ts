@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   booleanAttribute,
@@ -11,6 +10,7 @@ import {
   OnDestroy,
   Output,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { LIBERA_UI_TEXT } from '../../text';
@@ -22,8 +22,9 @@ let nextDialogId = 0;
 @Component({
   selector: 'lib-dialog',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './dialog.component.css',
 })
 export class DialogComponent implements AfterViewInit, OnChanges, OnDestroy {

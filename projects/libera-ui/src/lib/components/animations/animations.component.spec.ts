@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { AnimationsComponent } from './animations.component';
 
 describe('AnimationsComponent', () => {
@@ -25,7 +25,7 @@ describe('AnimationsComponent without zone.js', () => {
   it('renders the entered state without a manual change detection pass', async () => {
     await TestBed.configureTestingModule({
       imports: [AnimationsComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(AnimationsComponent);

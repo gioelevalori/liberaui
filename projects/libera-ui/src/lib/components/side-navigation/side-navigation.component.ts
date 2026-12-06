@@ -7,6 +7,7 @@ import {
   Injector,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
@@ -17,6 +18,7 @@ let nextSideNavigationId = 0;
   standalone: true,
   templateUrl: './side-navigation.component.html',
   styleUrls: ['./side-navigation.component.css', '../font.css'],
+  changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
 })
 export class SideNavigationComponent {

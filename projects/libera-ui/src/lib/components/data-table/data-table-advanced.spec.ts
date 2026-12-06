@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   DataTableColumn,
@@ -22,6 +22,7 @@ const people: Person[] = [
 @Component({
   standalone: true,
   imports: [DataTableComponent, DataTableRowDetailDirective],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `<lib-data-table
     rowKey="id"
     rowHeader="name"
@@ -69,7 +70,7 @@ describe('DataTableComponent filtering, details and lazy loading', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     host = fixture.componentInstance;
@@ -141,7 +142,7 @@ describe('DataTableComponent filtering, details and lazy loading', () => {
     host.filter = 'and';
     await changed();
     expect(host.states.pop()).toEqual(
-      jasmine.objectContaining({ page: 0, filter: 'and' }) as unknown as DataTableState,
+      expect.objectContaining({ page: 0, filter: 'and' }) as unknown as DataTableState,
     );
   });
 
@@ -152,6 +153,6 @@ describe('DataTableComponent filtering, details and lazy loading', () => {
     expect(q('.lib-data-table-loading[role="status"]').textContent).toContain('Loading');
     host.loading = false;
     await changed();
-    expect(q('table').hasAttribute('aria-busy')).toBeFalse();
+    expect(q('table').hasAttribute('aria-busy')).toBe(false);
   });
 });

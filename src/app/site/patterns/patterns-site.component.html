@@ -2,28 +2,23 @@
   <h1>{{ title }}</h1>
   <p>{{ description }}</p>
   <section class="pattern-surface lib-glass-panel" aria-label="Interactive example">
-    <ng-container [ngSwitch]="kind">
-      <lib-tabs
-        *ngSwitchCase="'tabs'"
-        [items]="tabs"
-        [(activeId)]="activeTab"
-        label="Workspace settings"
-      />
-      <lib-accordion
-        *ngSwitchCase="'accordion'"
-        [items]="questions"
-        [(openIds)]="openQuestions"
-        [multiple]="multiple"
-      />
-      <lib-alert
-        *ngSwitchCase="'alert'"
-        title="Your workspace is ready"
-        [tone]="tone"
-        dismissible
-        [(visible)]="alertVisible"
-        >Your settings are saved in this local example. You're ready to start building.</lib-alert
-      >
-      <ng-container *ngSwitchCase="'dialog'">
+    @switch (kind) {
+      @case ('tabs') {
+        <lib-tabs [items]="tabs" [(activeId)]="activeTab" label="Workspace settings" />
+      }
+      @case ('accordion') {
+        <lib-accordion [items]="questions" [(openIds)]="openQuestions" [multiple]="multiple" />
+      }
+      @case ('alert') {
+        <lib-alert
+          title="Your workspace is ready"
+          [tone]="tone"
+          dismissible
+          [(visible)]="alertVisible"
+          >Your settings are saved in this local example. You're ready to start building.</lib-alert
+        >
+      }
+      @case ('dialog') {
         <lib-button (click)="dialogOpen = true">Delete project</lib-button>
         <lib-dialog
           title="Delete project?"
@@ -46,36 +41,39 @@
             >Delete project</lib-button
           >
         </lib-dialog>
-      </ng-container>
-      <lib-button *ngSwitchCase="'toast'" (click)="showToast()">Show notification</lib-button>
-      <div *ngSwitchCase="'tooltip'" class="pattern-row">
-        <lib-tooltip text="Copy the share link">
-          <lib-button variant="outline">Copy link</lib-button>
-        </lib-tooltip>
-        <lib-tooltip text="Adjust colors and spacing" placement="bottom">
-          <lib-button variant="ghost">Customize</lib-button>
-        </lib-tooltip>
-      </div>
-      <lib-menu
-        *ngSwitchCase="'menu'"
-        label="Project actions"
-        [items]="menuItems"
-        (itemSelected)="lastAction = $event.label"
-      />
-      <lib-radio-group
-        *ngSwitchCase="'radio-group'"
-        label="Plan"
-        [options]="plans"
-        [(ngModel)]="plan"
-      />
-      <lib-combobox
-        *ngSwitchCase="'combobox'"
-        label="Country"
-        placeholder="Search countries"
-        [options]="countries"
-        [(ngModel)]="country"
-      />
-      <ng-container *ngSwitchCase="'data-table'">
+      }
+      @case ('toast') {
+        <lib-button (click)="showToast()">Show notification</lib-button>
+      }
+      @case ('tooltip') {
+        <div class="pattern-row">
+          <lib-tooltip text="Copy the share link">
+            <lib-button variant="outline">Copy link</lib-button>
+          </lib-tooltip>
+          <lib-tooltip text="Adjust colors and spacing" placement="bottom">
+            <lib-button variant="ghost">Customize</lib-button>
+          </lib-tooltip>
+        </div>
+      }
+      @case ('menu') {
+        <lib-menu
+          label="Project actions"
+          [items]="menuItems"
+          (itemSelected)="lastAction = $event.label"
+        />
+      }
+      @case ('radio-group') {
+        <lib-radio-group label="Plan" [options]="plans" [(ngModel)]="plan" />
+      }
+      @case ('combobox') {
+        <lib-combobox
+          label="Country"
+          placeholder="Search countries"
+          [options]="countries"
+          [(ngModel)]="country"
+        />
+      }
+      @case ('data-table') {
         <label class="pattern-search"
           >Search members
           <input type="search" [(ngModel)]="memberFilter" placeholder="Name, team or status"
@@ -102,59 +100,66 @@
             {{ member.reviews }} reviews.
           </ng-template>
         </lib-data-table>
-      </ng-container>
-      <div *ngSwitchCase="'badge'" class="pattern-row">
-        <span>Inbox <lib-badge [value]="8" tone="info" label="8 unread messages" /></span>
-        <span>Alerts <lib-badge [value]="128" tone="danger" label="128 alerts" /></span>
-        <span>Status <lib-badge dot tone="success" label="Online" /></span>
-      </div>
-      <div *ngSwitchCase="'tag'" class="pattern-row">
-        <lib-tag
-          *ngFor="let tag of tags"
-          tone="info"
-          removable
-          [removeLabel]="'Remove ' + tag"
-          (removed)="removeTag(tag)"
-          >{{ tag }}</lib-tag
-        >
-        <lib-tag tone="success" icon="check">Published</lib-tag>
-        <lib-tag tone="warning">Draft</lib-tag>
-      </div>
-      <div *ngSwitchCase="'skeleton'" class="pattern-skeleton">
-        <ng-container *ngIf="!loaded; else loadedProfile">
-          <lib-skeleton shape="circle" width="48px" />
-          <lib-skeleton [lines]="3" />
-        </ng-container>
-        <ng-template #loadedProfile>
-          <lib-avatar name="Chiara Ferri" [size]="48" decorative />
-          <p>
-            <strong>Chiara Ferri</strong><br />Design lead. Reviews themes and component states.
-          </p>
-        </ng-template>
-      </div>
-      <div *ngSwitchCase="'progress'" class="pattern-stack">
-        <lib-progress-bar label="Uploading theme" [value]="progress" visibleLabel showValue />
-        <lib-progress-bar label="Syncing workspace" [value]="null" visibleLabel tone="success" />
-        <lib-spinner label="Loading members" />
-      </div>
-      <div *ngSwitchCase="'avatar'" class="pattern-row">
-        <lib-avatar name="Ada Lovelace" />
-        <lib-avatar name="Grace Hopper" [size]="44" />
-        <lib-avatar name="Linus" shape="square" />
-        <span class="pattern-person"
-          ><lib-avatar name="Alan Turing" [size]="28" decorative /> Alan Turing</span
-        >
-      </div>
-      <lib-slider
-        *ngSwitchCase="'slider'"
-        label="Corner radius"
-        unit=" px"
-        [min]="0"
-        [max]="28"
-        [(ngModel)]="radius"
-      />
-      <lib-breadcrumb *ngSwitchCase="'breadcrumb'" [items]="crumbs" />
-      <ng-container *ngSwitchCase="'drawer'">
+      }
+      @case ('badge') {
+        <div class="pattern-row">
+          <span>Inbox <lib-badge [value]="8" tone="info" label="8 unread messages" /></span>
+          <span>Alerts <lib-badge [value]="128" tone="danger" label="128 alerts" /></span>
+          <span>Status <lib-badge dot tone="success" label="Online" /></span>
+        </div>
+      }
+      @case ('tag') {
+        <div class="pattern-row">
+          @for (tag of tags; track tag) {
+            <lib-tag
+              tone="info"
+              removable
+              [removeLabel]="'Remove ' + tag"
+              (removed)="removeTag(tag)"
+              >{{ tag }}</lib-tag
+            >
+          }
+          <lib-tag tone="success" icon="check">Published</lib-tag>
+          <lib-tag tone="warning">Draft</lib-tag>
+        </div>
+      }
+      @case ('skeleton') {
+        <div class="pattern-skeleton">
+          @if (!loaded) {
+            <lib-skeleton shape="circle" width="48px" />
+            <lib-skeleton [lines]="3" />
+          } @else {
+            <lib-avatar name="Chiara Ferri" [size]="48" decorative />
+            <p>
+              <strong>Chiara Ferri</strong><br />Design lead. Reviews themes and component states.
+            </p>
+          }
+        </div>
+      }
+      @case ('progress') {
+        <div class="pattern-stack">
+          <lib-progress-bar label="Uploading theme" [value]="progress" visibleLabel showValue />
+          <lib-progress-bar label="Syncing workspace" [value]="null" visibleLabel tone="success" />
+          <lib-spinner label="Loading members" />
+        </div>
+      }
+      @case ('avatar') {
+        <div class="pattern-row">
+          <lib-avatar name="Ada Lovelace" />
+          <lib-avatar name="Grace Hopper" [size]="44" />
+          <lib-avatar name="Linus" shape="square" />
+          <span class="pattern-person"
+            ><lib-avatar name="Alan Turing" [size]="28" decorative /> Alan Turing</span
+          >
+        </div>
+      }
+      @case ('slider') {
+        <lib-slider label="Corner radius" unit=" px" [min]="0" [max]="28" [(ngModel)]="radius" />
+      }
+      @case ('breadcrumb') {
+        <lib-breadcrumb [items]="crumbs" />
+      }
+      @case ('drawer') {
         <lib-button (click)="drawerOpen = true">Open settings</lib-button>
         <lib-drawer
           title="Workspace settings"
@@ -164,75 +169,100 @@
           <lib-slider label="Corner radius" unit=" px" [min]="0" [max]="28" [(ngModel)]="radius" />
           <lib-button dialog-actions (click)="drawerOpen = false">Done</lib-button>
         </lib-drawer>
-      </ng-container>
-      <lib-popover *ngSwitchCase="'popover'" label="View options">
-        <div class="pattern-stack">
-          <label><input type="checkbox" [(ngModel)]="showArchived" /> Show archived projects</label>
-          <label><input type="checkbox" [(ngModel)]="compact" /> Compact rows</label>
-        </div>
-      </lib-popover>
-      <lib-multi-select
-        *ngSwitchCase="'multi-select'"
-        label="Teams"
-        [options]="teams"
-        [(ngModel)]="selectedTeams"
-      />
-    </ng-container>
+      }
+      @case ('popover') {
+        <lib-popover label="View options">
+          <div class="pattern-stack">
+            <label
+              ><input type="checkbox" [(ngModel)]="showArchived" /> Show archived projects</label
+            >
+            <label><input type="checkbox" [(ngModel)]="compact" /> Compact rows</label>
+          </div>
+        </lib-popover>
+      }
+      @case ('multi-select') {
+        <lib-multi-select label="Teams" [options]="teams" [(ngModel)]="selectedTeams" />
+      }
+    }
   </section>
   <div class="pattern-controls">
-    <label *ngIf="kind === 'dialog'"
-      ><input type="checkbox" [(ngModel)]="dismissible" /> Allow Escape and backdrop
-      dismissal</label
-    >
-    <p *ngIf="kind === 'dialog'" role="status">Last result: {{ dialogResult || 'none' }}</p>
-    <label *ngIf="kind === 'toast'"
-      >Tone
-      <select [(ngModel)]="toastTone">
-        <option value="info">Info</option>
-        <option value="success">Success</option>
-        <option value="warning">Warning</option>
-        <option value="danger">Danger</option>
-      </select></label
-    >
-    <p *ngIf="kind === 'menu'" role="status">Last action: {{ lastAction || 'none' }}</p>
-    <p *ngIf="kind === 'radio-group'" role="status">Selected: {{ plan }}</p>
-    <p *ngIf="kind === 'combobox'" role="status">Selected: {{ countryLabel }}</p>
-    <p *ngIf="kind === 'data-table'">{{ selectedMembers.length }} selected</p>
-    <lib-button *ngIf="kind === 'skeleton'" variant="outline" (click)="loaded = !loaded">{{
-      loaded ? 'Show placeholder' : 'Load content'
-    }}</lib-button>
-    <lib-button
-      *ngIf="kind === 'progress'"
-      variant="outline"
-      (click)="progress = progress === null || progress >= 100 ? 0 : progress + 20"
-      >Advance upload</lib-button
-    >
-    <p *ngIf="kind === 'slider'" role="status">Radius: {{ radius }} px</p>
-    <p *ngIf="kind === 'popover'">
-      Archived {{ showArchived ? 'shown' : 'hidden' }}, {{ compact ? 'compact' : 'regular' }} rows
-    </p>
-    <p *ngIf="kind === 'multi-select'" role="status">
-      Selected: {{ selectedTeams?.join(', ') || 'none' }}
-    </p>
-    <label *ngIf="kind === 'accordion'"
-      ><input type="checkbox" [(ngModel)]="multiple" /> Allow multiple sections</label
-    >
-    <label *ngIf="kind === 'alert'"
-      >Tone
-      <select [(ngModel)]="tone">
-        <option value="info">Info</option>
-        <option value="success">Success</option>
-        <option value="warning">Warning</option>
-        <option value="danger">Danger</option>
-      </select></label
-    >
-    <lib-button
-      *ngIf="kind === 'alert' && !alertVisible"
-      variant="outline"
-      (click)="alertVisible = true"
-      >Show notification again</lib-button
-    >
-    <p *ngIf="kind === 'tabs'" role="status">Selected: {{ activeTab }}</p>
+    @if (kind === 'dialog') {
+      <label
+        ><input type="checkbox" [(ngModel)]="dismissible" /> Allow Escape and backdrop
+        dismissal</label
+      >
+    }
+    @if (kind === 'dialog') {
+      <p role="status">Last result: {{ dialogResult || 'none' }}</p>
+    }
+    @if (kind === 'toast') {
+      <label
+        >Tone
+        <select [(ngModel)]="toastTone">
+          <option value="info">Info</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </select></label
+      >
+    }
+    @if (kind === 'menu') {
+      <p role="status">Last action: {{ lastAction || 'none' }}</p>
+    }
+    @if (kind === 'radio-group') {
+      <p role="status">Selected: {{ plan }}</p>
+    }
+    @if (kind === 'combobox') {
+      <p role="status">Selected: {{ countryLabel }}</p>
+    }
+    @if (kind === 'data-table') {
+      <p>{{ selectedMembers.length }} selected</p>
+    }
+    @if (kind === 'skeleton') {
+      <lib-button variant="outline" (click)="loaded = !loaded">{{
+        loaded ? 'Show placeholder' : 'Load content'
+      }}</lib-button>
+    }
+    @if (kind === 'progress') {
+      <lib-button
+        variant="outline"
+        (click)="progress = progress === null || progress >= 100 ? 0 : progress + 20"
+        >Advance upload</lib-button
+      >
+    }
+    @if (kind === 'slider') {
+      <p role="status">Radius: {{ radius }} px</p>
+    }
+    @if (kind === 'popover') {
+      <p>
+        Archived {{ showArchived ? 'shown' : 'hidden' }}, {{ compact ? 'compact' : 'regular' }} rows
+      </p>
+    }
+    @if (kind === 'multi-select') {
+      <p role="status">Selected: {{ selectedTeams?.join(', ') || 'none' }}</p>
+    }
+    @if (kind === 'accordion') {
+      <label><input type="checkbox" [(ngModel)]="multiple" /> Allow multiple sections</label>
+    }
+    @if (kind === 'alert') {
+      <label
+        >Tone
+        <select [(ngModel)]="tone">
+          <option value="info">Info</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </select></label
+      >
+    }
+    @if (kind === 'alert' && !alertVisible) {
+      <lib-button variant="outline" (click)="alertVisible = true"
+        >Show notification again</lib-button
+      >
+    }
+    @if (kind === 'tabs') {
+      <p role="status">Selected: {{ activeTab }}</p>
+    }
   </div>
   <h2>Use it in Angular</h2>
   <p>{{ usage }}</p>

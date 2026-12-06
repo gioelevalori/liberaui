@@ -1,5 +1,12 @@
-import { CommonModule } from '@angular/common';
-import { booleanAttribute, Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { StatusTone } from '../badge/badge.component';
 import { IconComponent } from '../icon/icon.component';
 import { LIBERA_UI_TEXT } from '../../text';
@@ -8,16 +15,19 @@ import { LIBERA_UI_TEXT } from '../../text';
 @Component({
   selector: 'lib-tag',
   standalone: true,
-  imports: [CommonModule, IconComponent],
-  template: `<span class="lib-tag" [attr.data-tone]="tone"
-    ><lib-icon *ngIf="icon" [name]="icon" [size]="12" /><ng-content /><button
-      *ngIf="removable"
-      type="button"
-      [attr.aria-label]="removeLabel"
-      (click)="removed.emit()"
-    >
-      <lib-icon name="close" [size]="12" /></button
-  ></span>`,
+  imports: [IconComponent],
+  template: `<span class="lib-tag" [attr.data-tone]="tone">
+    @if (icon) {
+      <lib-icon [name]="icon" [size]="12" />
+    }
+    <ng-content />
+    @if (removable) {
+      <button type="button" [attr.aria-label]="removeLabel" (click)="removed.emit()">
+        <lib-icon name="close" [size]="12" />
+      </button>
+    }
+  </span>`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './tag.component.css',
 })
 export class TagComponent {

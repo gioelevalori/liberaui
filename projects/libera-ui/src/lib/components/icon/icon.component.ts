@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 const paths: Record<string, string> = {
   bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
   list: 'M4 6h16M4 12h16M4 18h16',
@@ -28,9 +27,10 @@ const paths: Record<string, string> = {
 @Component({
   selector: 'lib-icon',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './icon.component.html',
   host: { '[style.width.px]': 'size', '[style.height.px]': 'size', 'aria-hidden': 'true' },
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './icon.component.css',
 })
 export class IconComponent {

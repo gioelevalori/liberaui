@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RadioGroupComponent, RadioOption } from './radio-group.component';
@@ -6,6 +6,7 @@ import { RadioGroupComponent, RadioOption } from './radio-group.component';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, RadioGroupComponent],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `<lib-radio-group label="Plan" [options]="options" [formControl]="plan" />
     <lib-radio-group label="Second" [options]="options" />`,
 })
@@ -28,7 +29,7 @@ describe('RadioGroupComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
@@ -40,23 +41,23 @@ describe('RadioGroupComponent', () => {
     expect(radios(0)[0].name).not.toBe(radios(1)[0].name);
     const description = radios(0)[0].getAttribute('aria-describedby')!;
     expect(document.getElementById(description)?.textContent).toBe('One seat');
-    expect(radios(0)[2].disabled).toBeTrue();
+    expect(radios(0)[2].disabled).toBe(true);
   });
 
   it('reflects and updates the form value', async () => {
-    expect(radios()[1].checked).toBeTrue();
+    expect(radios()[1].checked).toBe(true);
     radios()[0].click();
     await fixture.whenStable();
     expect(fixture.componentInstance.plan.value).toBe('solo');
 
     fixture.componentInstance.plan.setValue('team');
     await fixture.whenStable();
-    expect(radios()[1].checked).toBeTrue();
+    expect(radios()[1].checked).toBe(true);
   });
 
   it('disables the whole group from the form', async () => {
     fixture.componentInstance.plan.disable();
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('fieldset').disabled).toBeTrue();
+    expect(fixture.nativeElement.querySelector('fieldset').disabled).toBe(true);
   });
 });

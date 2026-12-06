@@ -61,7 +61,7 @@ describe('Theme Studio configuration', () => {
     expect(studio.componentCode).toContain('lib-glass-panel');
     expect(studio.css).toContain('lib-glass-panel');
     expect(studio.mode).toBe('dark');
-    expect(studio.form).toBeFalse();
+    expect(studio.form).toBe(false);
     expect(studio.componentCode).toContain('Product updates');
     expect(studio.componentCode).not.toContain('<form');
     expect(studio.componentCode).not.toContain('The right kind');
@@ -80,7 +80,7 @@ describe('Theme Studio configuration', () => {
     studio.form = false;
     studio.mode = 'dark';
     studio.reset();
-    expect(studio.form).toBeTrue();
+    expect(studio.form).toBe(true);
     expect(studio.mode).toBe('light');
     expect(studio.theme).toEqual({ ...DEFAULT_THEME, material: 'glass' });
   });

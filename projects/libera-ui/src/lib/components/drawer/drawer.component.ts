@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { DialogComponent } from '../dialog/dialog.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -10,6 +10,7 @@ import { IconComponent } from '../icon/icon.component';
   imports: [CommonModule, IconComponent],
   templateUrl: '../dialog/dialog.component.html',
   styleUrls: ['../dialog/dialog.component.css', './drawer.component.css'],
+  changeDetection: ChangeDetectionStrategy.Default,
   host: { '[attr.data-position]': 'position' },
 })
 export class DrawerComponent extends DialogComponent {

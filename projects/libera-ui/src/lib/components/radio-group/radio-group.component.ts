@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, forwardRef, Input } from '@angular/core';
+import { Component, forwardRef, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
 
@@ -15,9 +14,10 @@ let nextRadioGroupId = 0;
 @Component({
   selector: 'lib-radio-group',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './radio-group.component.html',
   styleUrl: './radio-group.component.css',
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RadioGroupComponent), multi: true },
   ],

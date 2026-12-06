@@ -1,19 +1,20 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 /** Placeholder shapes while content loads. Hidden from assistive technology; announce loading elsewhere. */
 @Component({
   selector: 'lib-skeleton',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   host: { 'aria-hidden': 'true' },
-  template: `<span
-    *ngFor="let line of lineList; let last = last"
-    class="lib-skeleton"
-    [attr.data-shape]="shape"
-    [style.width]="shape === 'text' && last && lines > 1 ? '60%' : width"
-    [style.height]="shape === 'rect' ? height : null"
-  ></span>`,
+  template: `@for (line of lineList; track line; let last = $last) {
+    <span
+      class="lib-skeleton"
+      [attr.data-shape]="shape"
+      [style.width]="shape === 'text' && last && lines > 1 ? '60%' : width"
+      [style.height]="shape === 'rect' ? height : null"
+    ></span>
+  }`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './skeleton.component.css',
 })
 export class SkeletonComponent {

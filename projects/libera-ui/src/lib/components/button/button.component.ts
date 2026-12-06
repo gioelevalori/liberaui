@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 
 export type ButtonVariant = 'solid' | 'secondary' | 'outline' | 'ghost' | 'destructive';
 
@@ -9,6 +9,7 @@ export type ButtonVariant = 'solid' | 'secondary' | 'outline' | 'ghost' | 'destr
   imports: [CommonModule],
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.css', '../font.css'],
+  changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
 })
 export class ButtonComponent {

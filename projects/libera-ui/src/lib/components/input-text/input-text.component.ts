@@ -5,6 +5,7 @@ import {
   inject,
   Input,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
@@ -15,6 +16,7 @@ import { LIBERA_UI_TEXT } from '../../text';
   templateUrl: './input-text.component.html',
   styleUrls: ['../form-control.css', '../font.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputTextComponent), multi: true },
   ],

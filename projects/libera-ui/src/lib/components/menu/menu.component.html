@@ -23,17 +23,21 @@
   [attr.aria-labelledby]="uid + '-button'"
   (toggle)="onToggle($event)"
 >
-  <button
-    #item
-    *ngFor="let entry of items; let i = index"
-    type="button"
-    role="menuitem"
-    tabindex="-1"
-    [class.danger]="entry.danger"
-    [attr.aria-disabled]="entry.disabled ? true : null"
-    (click)="choose(entry)"
-    (keydown)="onMenuKeydown($event, i)"
-  >
-    <lib-icon *ngIf="entry.icon" [name]="entry.icon" [size]="16" />{{ entry.label }}
-  </button>
+  @for (entry of items; track entry; let i = $index) {
+    <button
+      #item
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      [class.danger]="entry.danger"
+      [attr.aria-disabled]="entry.disabled ? true : null"
+      (click)="choose(entry)"
+      (keydown)="onMenuKeydown($event, i)"
+    >
+      @if (entry.icon) {
+        <lib-icon [name]="entry.icon" [size]="16" />
+      }
+      {{ entry.label }}
+    </button>
+  }
 </div>

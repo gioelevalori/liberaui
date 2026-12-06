@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AvatarComponent } from './avatar/avatar.component';
 import { BadgeComponent } from './badge/badge.component';
@@ -16,6 +16,7 @@ import { TagComponent } from './tag/tag.component';
     SkeletonComponent,
     TagComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `
     <lib-badge id="count" [value]="count" label="{{ count }} unread messages" />
     <lib-badge id="dot" dot tone="danger" label="New activity" />
@@ -47,7 +48,7 @@ describe('Display components', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
@@ -87,7 +88,7 @@ describe('Display components', () => {
     expect(known.getAttribute('aria-valuenow')).toBe('43');
     expect(q('#known .lib-progress-label').textContent).toContain('43%');
     const unknown = q('#unknown [role="progressbar"]');
-    expect(unknown.hasAttribute('aria-valuenow')).toBeFalse();
+    expect(unknown.hasAttribute('aria-valuenow')).toBe(false);
     expect(unknown.classList).toContain('indeterminate');
   });
 
@@ -104,6 +105,6 @@ describe('Display components', () => {
     expect(q('#pic img')).toBeNull();
     expect(q('#pic .lib-avatar').textContent?.trim()).toBe('GH');
     expect(q('#decor .lib-avatar').getAttribute('aria-hidden')).toBe('true');
-    expect(q('#decor .lib-avatar').hasAttribute('role')).toBeFalse();
+    expect(q('#decor .lib-avatar').hasAttribute('role')).toBe(false);
   });
 });

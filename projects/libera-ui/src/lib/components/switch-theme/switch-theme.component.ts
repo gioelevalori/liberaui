@@ -1,6 +1,12 @@
 import { IconComponent } from '../icon/icon.component';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Component, inject, PLATFORM_ID, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  inject,
+  PLATFORM_ID,
+  ViewEncapsulation,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
 @Component({
@@ -9,6 +15,7 @@ import { LIBERA_UI_TEXT } from '../../text';
   imports: [IconComponent],
   templateUrl: './switch-theme.component.html',
   styleUrls: ['./switch-theme.component.css', '../font.css'],
+  changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
 })
 export class SwitchThemeComponent {

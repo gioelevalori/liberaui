@@ -7,6 +7,7 @@ import {
   Input,
   OnDestroy,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 export type TooltipPlacement = 'top' | 'bottom';
@@ -18,6 +19,7 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tab
   selector: 'lib-tooltip',
   standalone: true,
   templateUrl: './tooltip.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './tooltip.component.css',
 })
 export class TooltipComponent implements OnDestroy {

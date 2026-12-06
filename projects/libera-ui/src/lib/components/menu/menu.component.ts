@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -10,6 +9,7 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { LIBERA_UI_TEXT } from '../../text';
@@ -28,8 +28,9 @@ let nextMenuId = 0;
 @Component({
   selector: 'lib-menu',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './menu.component.css',
 })
 export class MenuComponent {

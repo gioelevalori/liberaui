@@ -1,7 +1,13 @@
 import { IconComponent } from '../../projects/libera-ui/src/lib/components/icon/icon.component';
 import { ToastOutletComponent } from '../../projects/libera-ui/src/lib/components/toast/toast.component';
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { SwitchThemeComponent } from './../../projects/libera-ui/src/lib/components/switch-theme/switch-theme.component';
@@ -10,15 +16,9 @@ import { componentRegistry } from './component-registry';
 @Component({
   selector: 'lib-root',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    RouterModule,
-    SwitchThemeComponent,
-    IconComponent,
-    ToastOutletComponent,
-  ],
+  imports: [FormsModule, RouterModule, SwitchThemeComponent, IconComponent, ToastOutletComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.css',
 })
 export class AppComponent {

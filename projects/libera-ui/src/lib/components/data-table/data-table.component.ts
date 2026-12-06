@@ -12,6 +12,7 @@ import {
   QueryList,
   SimpleChanges,
   TemplateRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
@@ -57,6 +58,7 @@ export class DataTableRowDetailDirective {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './data-table.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './data-table.component.css',
 })
 export class DataTableComponent implements OnChanges {

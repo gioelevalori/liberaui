@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
@@ -81,7 +81,6 @@ interface Member {
   selector: 'lib-patterns-site',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     TabComponent,
     AccordionComponent,
@@ -109,6 +108,7 @@ interface Member {
     MultiSelectComponent,
   ],
   templateUrl: './patterns-site.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './patterns-site.component.css',
 })
 export class PatternsSiteComponent {

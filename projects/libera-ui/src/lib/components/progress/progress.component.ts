@@ -1,16 +1,21 @@
-import { CommonModule } from '@angular/common';
-import { booleanAttribute, Component, inject, Input } from '@angular/core';
+import { booleanAttribute, Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
 /** Determinate or indeterminate progress bar. A null value means the amount is unknown. */
 @Component({
   selector: 'lib-progress-bar',
   standalone: true,
-  imports: [CommonModule],
-  template: `<div class="lib-progress-label" *ngIf="showValue || visibleLabel">
-      <span *ngIf="visibleLabel">{{ label }}</span
-      ><span *ngIf="showValue && percent !== null">{{ percent }}%</span>
-    </div>
+  imports: [],
+  template: `@if (showValue || visibleLabel) {
+      <div class="lib-progress-label">
+        @if (visibleLabel) {
+          <span>{{ label }}</span>
+        }
+        @if (showValue && percent !== null) {
+          <span>{{ percent }}%</span>
+        }
+      </div>
+    }
     <div
       class="lib-progress-track"
       role="progressbar"
@@ -23,6 +28,7 @@ import { LIBERA_UI_TEXT } from '../../text';
     >
       <span [style.width.%]="percent ?? 40"></span>
     </div>`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './progress.component.css',
 })
 export class ProgressBarComponent {
@@ -55,6 +61,7 @@ export class ProgressBarComponent {
       /></svg
     ><span class="lib-visually-hidden">{{ label }}</span></span
   >`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './progress.component.css',
 })
 export class SpinnerComponent {

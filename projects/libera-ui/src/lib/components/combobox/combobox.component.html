@@ -24,19 +24,22 @@
     [attr.aria-label]="label || placeholder"
     [hidden]="!open || !filtered.length"
   >
-    <li
-      *ngFor="let option of filtered; let i = index"
-      role="option"
-      [id]="optionId(i)"
-      [class.active]="i === active"
-      [attr.aria-selected]="option.value === value"
-      (mousedown)="$event.preventDefault()"
-      (click)="choose(option)"
-    >
-      {{ option.label }}
-    </li>
+    @for (option of filtered; track option; let i = $index) {
+      <li
+        role="option"
+        [id]="optionId(i)"
+        [class.active]="i === active"
+        [attr.aria-selected]="option.value === value"
+        (mousedown)="$event.preventDefault()"
+        (click)="choose(option)"
+      >
+        {{ option.label }}
+      </li>
+    }
   </ul>
-  <p *ngIf="open && !filtered.length" class="lib-combobox-empty" role="status">
-    {{ emptyText }}
-  </p>
+  @if (open && !filtered.length) {
+    <p class="lib-combobox-empty" role="status">
+      {{ emptyText }}
+    </p>
+  }
 </div>

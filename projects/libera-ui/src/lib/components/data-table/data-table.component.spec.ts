@@ -1,4 +1,4 @@
-import { Component, provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   DataTableCellDirective,
@@ -17,6 +17,7 @@ interface Person {
 @Component({
   standalone: true,
   imports: [DataTableComponent, DataTableCellDirective],
+  changeDetection: ChangeDetectionStrategy.Default,
   template: `<lib-data-table
     caption="Team"
     rowKey="id"
@@ -74,7 +75,7 @@ describe('DataTableComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [provideExperimentalZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection()],
     });
     fixture = TestBed.createComponent(HostComponent);
     host = fixture.componentInstance;
@@ -83,7 +84,7 @@ describe('DataTableComponent', () => {
 
   it('renders a captioned table with column and row headers', () => {
     expect(q('caption').textContent?.trim()).toBe('Team');
-    expect(qa('thead th').every((th) => th.getAttribute('scope') === 'col')).toBeTrue();
+    expect(qa('thead th').every((th) => th.getAttribute('scope') === 'col')).toBe(true);
     expect(names()).toEqual(['Chiara', 'Andrea', 'Bruno', 'Davide', 'Elena']);
     expect(q('tbody td.align-end')).toBeTruthy();
   });
@@ -107,7 +108,7 @@ describe('DataTableComponent', () => {
     sortButton('Name').click();
     await stable();
     expect(names()).toEqual(['Chiara', 'Andrea', 'Bruno', 'Davide', 'Elena']);
-    expect(header('Name').hasAttribute('aria-sort')).toBeFalse();
+    expect(header('Name').hasAttribute('aria-sort')).toBe(false);
   });
 
   it('sorts numbers numerically and keeps empty values last', async () => {
@@ -126,7 +127,7 @@ describe('DataTableComponent', () => {
     await stable();
     expect(names()).toEqual(['Bruno', 'Chiara', 'Elena', 'Andrea', 'Davide']);
     expect(header('Role').getAttribute('aria-sort')).toBe('ascending');
-    expect(header('Name').hasAttribute('aria-sort')).toBeFalse();
+    expect(header('Name').hasAttribute('aria-sort')).toBe(false);
     expect(q('[role="status"]').textContent).toContain(
       'Sorted by Role ascending, then Name ascending',
     );
@@ -134,7 +135,7 @@ describe('DataTableComponent', () => {
     const key = new KeyboardEvent('keydown', { key: 'Enter', shiftKey: true, cancelable: true });
     sortButton('Name').dispatchEvent(key);
     await stable();
-    expect(key.defaultPrevented).toBeTrue();
+    expect(key.defaultPrevented).toBe(true);
     expect(host.sort).toEqual([
       { key: 'role', direction: 'asc' },
       { key: 'name', direction: 'desc' },
@@ -149,12 +150,12 @@ describe('DataTableComponent', () => {
     const status = () => q('.lib-data-table-pager [aria-live]').textContent?.trim();
     expect(status()).toBe('Page 1 of 3');
     const [prev, next] = qa<HTMLButtonElement>('.lib-data-table-pager button');
-    expect(prev.disabled).toBeTrue();
+    expect(prev.disabled).toBe(true);
     next.click();
     next.click();
     await stable();
     expect(names()).toEqual(['Elena']);
-    expect(next.disabled).toBeTrue();
+    expect(next.disabled).toBe(true);
     sortButton('Name').click();
     await stable();
     expect(status()).toBe('Page 1 of 3');
@@ -173,14 +174,14 @@ describe('DataTableComponent', () => {
     boxes()[0].click();
     await stable();
     expect(host.selection).toEqual([1]);
-    expect(all().indeterminate).toBeTrue();
+    expect(all().indeterminate).toBe(true);
     // aria-selected is only valid on grid rows; the checkbox state is what is announced.
     expect(q('tbody tr').classList).toContain('selected');
 
     all().click();
     await stable();
     expect(host.selection).toEqual([1, 2]);
-    expect(all().checked).toBeTrue();
+    expect(all().checked).toBe(true);
     all().click();
     await stable();
     expect(host.selection).toEqual([]);

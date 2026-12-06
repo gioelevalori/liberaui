@@ -1,4 +1,10 @@
-import { Component, inject, Input, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  inject,
+  Input,
+  ViewEncapsulation,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { LIBERA_UI_TEXT } from '../../text';
 
 @Component({
@@ -7,6 +13,7 @@ import { LIBERA_UI_TEXT } from '../../text';
   imports: [],
   templateUrl: './input-search.component.html',
   styleUrls: ['../form-control.css', '../font.css'],
+  changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
 })
 export class InputSearchComponent {

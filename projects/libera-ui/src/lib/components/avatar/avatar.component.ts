@@ -1,11 +1,16 @@
-import { CommonModule } from '@angular/common';
-import { booleanAttribute, Component, Input, OnChanges } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  Input,
+  OnChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 /** Picture of a person or entity, falling back to initials when there is no image or it fails. */
 @Component({
   selector: 'lib-avatar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `<span
     class="lib-avatar"
     [attr.data-shape]="shape"
@@ -13,13 +18,14 @@ import { booleanAttribute, Component, Input, OnChanges } from '@angular/core';
     [attr.role]="decorative ? null : 'img'"
     [attr.aria-label]="decorative ? null : name"
     [attr.aria-hidden]="decorative ? 'true' : null"
-    ><img
-      *ngIf="src && !failed; else initialsText"
-      [src]="src"
-      alt=""
-      (error)="failed = true"
-    /><ng-template #initialsText>{{ initials }}</ng-template></span
-  >`,
+  >
+    @if (src && !failed) {
+      <img [src]="src" alt="" (error)="failed = true" />
+    } @else {
+      {{ initials }}
+    }
+  </span>`,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './avatar.component.css',
 })
 export class AvatarComponent implements OnChanges {
