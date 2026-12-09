@@ -1,4 +1,3 @@
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BannerSiteComponent } from './banner-site.component';
@@ -10,7 +9,7 @@ describe('BannerSiteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [BannerSiteComponent],
-      providers: [provideNoopAnimations(), provideRouter([])],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BannerSiteComponent);

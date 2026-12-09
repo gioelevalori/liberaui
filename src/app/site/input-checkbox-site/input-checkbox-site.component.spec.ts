@@ -1,4 +1,3 @@
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InputCheckboxSiteComponent } from './input-checkbox-site.component';
@@ -10,7 +9,7 @@ describe('InputCheckboxSiteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [InputCheckboxSiteComponent],
-      providers: [provideNoopAnimations(), provideRouter([])],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(InputCheckboxSiteComponent);
