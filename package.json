@@ -20,7 +20,7 @@
     "@angular/compiler-cli": "^22.3.2",
     "@types/prismjs": "^1.26.5",
     "@vitest/browser-playwright": "^5.1.2",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.1",
     "prettier": "~3.5.3",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
